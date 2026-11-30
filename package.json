@@ -1,0 +1,10 @@
+{
+  "name": "ichnm-reactants",
+  "private": true,
+  "description": "Инвентарь реактивов: Google Таблица и веб-приложение Apps Script",
+  "scripts": {
+    "test": "node test/logic.test.js && node test/domain.test.js && node test/catalog.test.js",
+    "sync-logic": "node scripts/sync-logic.js",
+    "preview": "node scripts/sync-logic.js && node scripts/preview.js"
+  }
+}

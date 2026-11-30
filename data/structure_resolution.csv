@@ -1,0 +1,475 @@
+catalog_no,original_name,corrected_name,query,status,confidence,smiles,formula,cas,source,note
+1,"1,2-дихлорэтан","1,2-дихлорэтан","1,2-dichloroethane",resolved,high,ClCCCl,C2H4Cl2,107-06-2,pubchem,
+2,"1,3-диметил-3,4,5,6 - тертрагидро-2-придинол","1,3-диметил-3,4,5,6-тетрагидро-2-пиридинол",,skipped,low,,,,,"Опечатки «тертрагидро» и «придинол». Похоже и на растворитель DMPU (пиримидинон), поэтому структуру не ставил."
+3,4-метилпентанон-2,4-метилпентанон-2,4-methylpentan-2-one,resolved,high,CC(=O)CC(C)C,C6H12O,108-10-1,pubchem,
+4,BuOH,BuOH,butan-1-ol,resolved,medium,CCCCO,C4H10O,71-36-3,pubchem,"BuOH без изомерии; принят н-бутанол, в списке есть и другие бутанолы."
+5,CCl4,CCl4,carbon tetrachloride,resolved,high,ClC(Cl)(Cl)Cl,CCl4,56-23-5,pubchem,
+6,"N,N-диэтилацетамид","N,N-диэтилацетамид","N,N-diethylacetamide",resolved,high,CCN(CC)C(C)=O,C6H13NO,685-91-6,pubchem,
+7,PE 40-70,PE 40-70,,skipped,high,,,,,"PE 40-70 — петролейный эфир, смесь углеводородов."
+8,THF,THF,tetrahydrofuran,resolved,high,C1CCOC1,C4H8O,109-99-9,pubchem,
+9,γ-бутиролактон,γ-бутиролактон,gamma-butyrolactone,resolved,high,O=C1CCCO1,C4H6O2,96-48-0,pubchem,
+10,Ацетон,Ацетон,acetone,resolved,high,CC(C)=O,C3H6O,67-64-1,pubchem,
+11,Ацетонитрил,Ацетонитрил,acetonitrile,resolved,high,CC#N,C2H3N,75-05-8,pubchem,
+12,Бензол,Бензол,benzene,resolved,high,c1ccccc1,C6H6,71-43-2,pubchem,
+13,Бутанол-1,Бутанол-1,butan-1-ol,resolved,high,CCCCO,C4H10O,71-36-3,pubchem,
+14,Бутилацетат,Бутилацетат,butyl acetate,resolved,high,CCCCOC(C)=O,C6H12O2,123-86-4,pubchem,
+15,Гексан,Гексан,hexane,resolved,high,CCCCCC,C6H14,110-54-3,pubchem,
+16,Глим?,Глим?,"1,2-dimethoxyethane",resolved,medium,COCCOC,C4H10O2,110-71-4,pubchem,«Глим?» обычно моноглим; знак вопроса оставлен в синониме.
+17,Дигептиловый эфир,Дигептиловый эфир,diheptyl ether,resolved,high,CCCCCCCOCCCCCCC,C14H30O,629-64-1,pubchem,
+18,Дипропиловый эфир,Дипропиловый эфир,dipropyl ether,resolved,high,CCCOCCC,C6H14O,111-43-3,pubchem,
+19,Дихлорметан,Дихлорметан,dichloromethane,resolved,high,ClCCl,CH2Cl2,75-09-2,pubchem,
+20,Диэтиловый эфир (Et2O),Диэтиловый эфир (Et2O),diethyl ether,resolved,high,CCOCC,C4H10O,60-29-7,pubchem,
+21,ДМАА,ДМАА,"N,N-dimethylacetamide",resolved,medium,CC(=O)N(C)C,C4H9NO,127-19-5,pubchem,"ДМАА в лаборатории чаще диметилацетамид, не акриламид."
+22,ДМСО (DMSO),ДМСО (DMSO),dimethyl sulfoxide,resolved,high,CS(C)=O,C2H6OS,67-68-5,pubchem,
+23,ДМФА (DMF),ДМФА (DMF),"N,N-dimethylformamide",resolved,high,CN(C)C=O,C3H7NO,68-12-2,pubchem,
+24,Изобутанол,Изобутанол,2-methylpropan-1-ol,resolved,high,CC(C)CO,C4H10O,78-83-1,pubchem,
+25,Изопропиловый спирт,Изопропиловый спирт,propan-2-ol,resolved,high,CC(C)O,C3H8O,67-63-0,pubchem,
+26,Ксилол,Ксилол,,skipped,high,,,,,Ксилол без изомера — обычно смесь.
+27,Метанол (MeOH),Метанол (MeOH),methanol,resolved,high,CO,CH4O,67-56-1,pubchem,
+28,н-гептан,н-гептан,heptane,resolved,high,CCCCCCC,C7H16,142-82-5,pubchem,
+29,Нитрометан,Нитрометан,nitromethane,resolved,high,C[N+](=O)[O-],CH3NO2,75-52-5,pubchem,
+30,Октан,Октан,octane,resolved,high,CCCCCCCC,C8H18,111-65-9,pubchem,
+31,П-ксилол,п-Ксилол,p-xylene,resolved,high,Cc1ccc(C)cc1,C8H10,106-42-3,pubchem,Только регистр приставки.
+32,Сульфолан,Сульфолан,sulfolane,resolved,high,O=S1(=O)CCCC1,C4H8O2S,126-33-0,pubchem,
+33,Тетраэтиленгликоль диметиловый эфир,Тетраэтиленгликоль диметиловый эфир,tetraethylene glycol dimethyl ether,resolved,high,COCCOCCOCCOCCOC,C10H22O5,143-24-8,pubchem,
+34,Толуол,Толуол,toluene,resolved,high,Cc1ccccc1,C7H8,108-88-3,pubchem,
+35,трет-Бутанол (t-BuOH),трет-Бутанол (t-BuOH),2-methylpropan-2-ol,resolved,high,CC(C)(C)O,C4H10O,75-65-0,pubchem,
+36,Хлороформ (CHCl3),Хлороформ (CHCl3),chloroform,resolved,high,ClC(Cl)Cl,CHCl3,67-66-3,pubchem,
+37,Циклогексанон,Циклогексанон,cyclohexanone,resolved,high,O=C1CCCCC1,C6H10O,108-94-1,pubchem,
+38,Этилацетат,Этилацетат,ethyl acetate,resolved,high,CCOC(C)=O,C4H8O2,141-78-6,pubchem,
+39,Этиленгликольмоноэтиловый эфир,Этиленгликольмоноэтиловый эфир,2-ethoxyethanol,resolved,high,CCOCCO,C4H10O2,110-80-5,pubchem,
+40,"1,2-дибромэтан","1,2-дибромэтан","1,2-dibromoethane",resolved,high,BrCCBr,C2H4Br2,106-93-4,pubchem,
+41,"1,3 – дихлорпропанол-2","1,3-дихлорпропанол-2","1,3-dichloropropan-2-ol",resolved,high,OC(CCl)CCl,C3H6Cl2O,96-23-1,pubchem,Убран лишний пробел у тире.
+42,1-бромбутан,1-бромбутан,1-bromobutane,resolved,high,CCCCBr,C4H9Br,109-65-9,pubchem,
+43,1-бромнафталин,1-бромнафталин,1-bromonaphthalene,resolved,high,Brc1cccc2ccccc12,C10H7Br,90-11-9,pubchem,
+44,1-бромоктан,1-бромоктан,1-bromooctane,resolved,high,CCCCCCCCBr,C8H17Br,111-83-1,pubchem,
+45,2-бромбутан,2-бромбутан,2-bromobutane,resolved,high,CCC(C)Br,C4H9Br,78-76-2,pubchem,
+46,2-бромпропан,2-бромпропан,2-bromopropane,resolved,high,CC(C)Br,C3H7Br,75-26-3,pubchem,
+47,2-метил-2-хлорпропан,2-метил-2-хлорпропан,2-chloro-2-methylpropane,resolved,high,CC(C)(C)Cl,C4H9Cl,507-20-0,pubchem,
+48,2-хлорэтиловый эфир,2-хлорэтиловый эфир,bis(2-chloroethyl) ether,resolved,medium,ClCCOCCCl,C4H8Cl2O,111-44-4,pubchem,«2-хлорэтиловый эфир» без второго радикала принят как бис-эфир.
+49,3-бромпропен,3-бромпропен,3-bromoprop-1-ene,resolved,high,C=CCBr,C3H5Br,106-95-6,pubchem,
+50,"4,4'-дибромдифенил","4,4'-дибромдифенил","4,4'-dibromobiphenyl",resolved,high,Brc1ccc(-c2ccc(Br)cc2)cc1,C12H8Br2,92-86-4,pubchem,
+51,4-бромбензохлорид,4-бромбензоилхлорид,4-bromobenzoyl chloride,resolved,medium,O=C(Cl)c1ccc(Br)cc1,C7H4BrClO,586-75-4,pubchem,«Бензохлорид» исправлен на бензоилхлорид.
+52,BuBr,BuBr,1-bromobutane,resolved,medium,CCCCBr,C4H9Br,109-65-9,pubchem,BuBr принят как 1-бромбутан.
+53,BuCl,BuCl,1-chlorobutane,resolved,medium,CCCCCl,C4H9Cl,109-69-3,pubchem,BuCl принят как 1-хлорбутан.
+54,BuI,BuI,1-iodobutane,resolved,medium,CCCCI,C4H9I,542-69-8,pubchem,BuI принят как 1-иодбутан.
+55,EtBr,EtBr,bromoethane,resolved,high,CCBr,C2H5Br,74-96-4,pubchem,
+56,EtI,EtI,iodoethane,resolved,high,CCI,C2H5I,75-03-6,pubchem,
+57,i-BuI,i-BuI,1-iodo-2-methylpropane,resolved,high,CC(C)CI,C4H9I,513-38-2,pubchem,
+58,i-PrCl,i-PrCl,2-chloropropane,resolved,high,CC(C)Cl,C3H7Cl,75-29-6,pubchem,
+59,NBS,NBS,N-bromosuccinimide,resolved,high,O=C1CCC(=O)N1Br,C4H4BrNO2,128-08-5,pubchem,
+60,NCS,NCS,N-chlorosuccinimide,resolved,high,O=C1CCC(=O)N1Cl,C4H4ClNO2,128-09-6,pubchem,
+61,PrI,PrI,1-iodopropane,resolved,medium,CCCI,C3H7I,107-08-4,pubchem,PrI принят как 1-иодпропан.
+62,Аллил иодид,Аллилиодид,3-iodoprop-1-ene,resolved,high,C=CCI,C3H5I,556-56-9,pubchem,Слитное написание.
+63,Бензил хлорид,Бензилхлорид,benzyl chloride,resolved,high,ClCc1ccccc1,C7H7Cl,100-44-7,pubchem,Слитное написание.
+64,Бром-2-нитротолуол,Бром-2-нитротолуол,,skipped,low,,,,,Не указано положение брома в бром-2-нитротолуоле.
+65,Бромбензол,Бромбензол,bromobenzene,resolved,high,Brc1ccccc1,C6H5Br,108-86-1,pubchem,
+66,Бутилиодид,Бутилиодид,1-iodobutane,resolved,high,CCCCI,C4H9I,542-69-8,pubchem,
+67,Бутиллорид,Бутилхлорид,1-chlorobutane,resolved,high,CCCCCl,C4H9Cl,109-69-3,pubchem,Пропущена буква «х»: бутиллорид.
+68,Гексахлорэтан,Гексахлорэтан,hexachloroethane,resolved,high,ClC(Cl)(Cl)C(Cl)(Cl)Cl,C2Cl6,67-72-1,pubchem,
+69,Изокамфило β-хлорэтиловый эфир,Изокамфило β-хлорэтиловый эфир,,skipped,low,,,,,«Изокамфило β-хлорэтиловый эфир» не удалось однозначно сопоставить.
+70,Иодметан (MeI),Иодметан (MeI),iodomethane,resolved,high,CI,CH3I,74-88-4,pubchem,
+71,М-бромтолуол,м-Бромтолуол,1-bromo-3-methylbenzene,resolved,high,Cc1cccc(Br)c1,C7H7Br,591-17-3,pubchem,Только регистр приставки.
+72,Метилен иодистый,Метилен иодистый,diiodomethane,resolved,high,ICI,CH2I2,75-11-6,pubchem,
+73,О-дихлорбензол,о-Дихлорбензол,"1,2-dichlorobenzene",resolved,high,Clc1ccccc1Cl,C6H4Cl2,95-50-1,pubchem,Только регистр приставки.
+74,Трифторметилбензол,Трифторметилбензол,(trifluoromethyl)benzene,resolved,high,FC(F)(F)c1ccccc1,C7H5F3,98-08-8,pubchem,
+75,Фторбензотрихлорид,Фторбензотрихлорид,,skipped,low,,,,,У фторбензотрихлорида не указано положение заместителей.
+76,Хлорацетонитрил,Хлорацетонитрил,chloroacetonitrile,resolved,high,N#CCCl,C2H2ClN,107-14-2,pubchem,
+77,Эпихлоргидрин,Эпихлоргидрин,epichlorohydrin,resolved,high,ClCC1CO1,C3H5ClO,106-89-8,pubchem,
+78,Этил-2-бромпропионат,Этил-2-бромпропионат,ethyl 2-bromopropionate,resolved,high,CCOC(=O)C(C)Br,C5H9BrO2,535-11-5,pubchem,
+79,"1,4-бутандиол","1,4-бутандиол","butane-1,4-diol",resolved,high,OCCCCO,C4H10O2,110-63-4,pubchem,
+80,1-Нафтол,1-Нафтол,1-naphthol,resolved,high,Oc1cccc2ccccc12,C10H8O,90-15-3,pubchem,
+81,"2,4-динитрофенол","2,4-динитрофенол","2,4-dinitrophenol",resolved,high,O=[N+]([O-])c1ccc(O)c([N+](=O)[O-])c1,C6H4N2O5,51-28-5,pubchem,
+82,2-нафтол,2-нафтол,2-naphthol,resolved,high,Oc1ccc2ccccc2c1,C10H8O,135-19-3,pubchem,
+83,4-фторфенол,4-фторфенол,4-fluorophenol,resolved,high,Oc1ccc(F)cc1,C6H5FO,371-41-5,pubchem,
+84,t-BuOK,t-BuOK,potassium tert-butoxide,resolved,high,CC(C)(C)[O-].[K+],C4H9KO,865-47-4,pubchem,
+85,Алиловый спирт,Алиловый спирт,prop-2-en-1-ol,resolved,high,C=CCO,C3H6O,107-18-6,pubchem,
+86,Гидрохинон,Гидрохинон,hydroquinone,resolved,high,Oc1ccc(O)cc1,C6H6O2,123-31-9,pubchem,
+87,Глицерин,Глицерин,glycerol,resolved,high,OCC(O)CO,C3H8O3,56-81-5,pubchem,
+88,Диэтиленгликоль,Диэтиленгликоль,diethylene glycol,resolved,high,OCCOCCO,C4H10O3,111-46-6,pubchem,
+89,Ментол,Ментол,menthol,resolved,medium,CC1CCC(C(C)C)C(O)C1,C10H20O,1490-04-6,pubchem,В названии нет D/L; взята структура ментола из PubChem.
+90,О-фторфенол,О-фторфенол,2-fluorophenol,resolved,high,Oc1ccccc1F,C6H5FO,367-12-4,pubchem,
+91,Октанол,Октанол,octan-1-ol,resolved,medium,CCCCCCCCO,C8H18O,111-87-5,pubchem,«Октанол» без номера принят как октанол-1.
+92,Октанол-3,Октанол-3,octan-3-ol,resolved,high,CCCCCC(O)CC,C8H18O,589-98-0,pubchem,
+93,Пара-ксиленон,Пара-ксиленон,,skipped,low,,,,,"«Пара-ксиленон» неоднозначен, в исходной заметке так и сказано."
+94,Пикриновая кислота,Пикриновая кислота,picric acid,resolved,high,O=[N+]([O-])c1cc([N+](=O)[O-])c(O)c([N+](=O)[O-])c1,C6H3N3O7,88-89-1,pubchem,
+95,Пирогаллол А,Пирогаллол А,pyrogallol,resolved,high,Oc1cccc(O)c1O,C6H6O3,87-66-1,pubchem,«Пирогаллол А» — пирогаллол.
+96,Пирокатехол,Пирокатехол,catechol,resolved,high,Oc1ccccc1O,C6H6O2,120-80-9,pubchem,
+97,Резорцин,Резорцин,resorcinol,resolved,high,Oc1cccc(O)c1,C6H6O2,108-46-3,pubchem,
+98,Тимол,Тимол,thymol,resolved,high,Cc1ccc(C(C)C)c(O)c1,C10H14O,89-83-8,pubchem,
+99,Фенол,Фенол,phenol,resolved,high,Oc1ccccc1,C6H6O,108-95-2,pubchem,
+100,Фтороглюцинол,Флороглюцинол,phloroglucinol,resolved,high,Oc1cc(O)cc(O)c1,C6H6O3,108-73-6,pubchem,«Фтороглюцинол» — опечатка вместо флороглюцинола.
+101,Циклогексанол,Циклогексанол,cyclohexanol,resolved,high,OC1CCCCC1,C6H12O,108-93-0,pubchem,
+102,Этиленгликоль,Этиленгликоль,ethylene glycol,resolved,high,OCCO,C2H6O2,107-21-1,pubchem,
+103,2-метил-3-(-2-метилпропокси)циклогекс-2-ен-1-он,2-метил-3-(-2-метилпропокси)циклогекс-2-ен-1-он,2-methyl-3-(2-methylpropoxy)cyclohex-2-en-1-one,resolved,medium,CC1=C(OCC(C)C)CCCC1=O,C11H18O2,37457-15-1,pubchem,
+104,2-нитрофенон,2-нитрофенон,,skipped,low,,,,,«2-Нитрофенон» не задаёт одно соединение.
+105,Ацетальдегид,Ацетальдегид,acetaldehyde,resolved,high,CC=O,C2H4O,75-07-0,pubchem,
+106,Ацетофенон,Ацетофенон,acetophenone,resolved,high,CC(=O)c1ccccc1,C8H8O,98-86-2,pubchem,
+107,Бензальдегид,Бензальдегид,benzaldehyde,resolved,high,O=Cc1ccccc1,C7H6O,100-52-7,pubchem,
+108,Бензо[ф]хинон,Бензо[ф]хинон,,skipped,low,,,,,"«Бензо[ф]хинон» нестандартно, не сводил к нафтохинону."
+109,Бензоил трифторацетон,Бензоилтрифторацетон,"4,4,4-trifluoro-1-phenylbutane-1,3-dione",resolved,high,O=C(CC(=O)C(F)(F)F)c1ccccc1,C10H7F3O2,326-06-7,pubchem,
+110,Бензоин,Бензоин,benzoin,resolved,high,O=C(c1ccccc1)C(O)c1ccccc1,C14H12O2,119-53-9,pubchem,
+111,Гексанон,Гексанон,,skipped,low,,,,,«Гексанон» без номера изомера.
+112,Гептанон-1,Гептанон-1,,skipped,low,,,,,"Гептанон-1 химически некорректен: неясно, альдегид или другой кетон."
+113,О-аминофенон,О-аминофенон,1-(2-aminophenyl)ethanone,resolved,medium,CC(=O)c1ccccc1N,C8H9NO,551-93-9,pubchem,«о-Аминофенон» принят как 2-аминоацетофенон.
+114,Оксил ацетофенона,Оксил ацетофенона,,skipped,low,,,,,«Оксил ацетофенона» неоднозначен.
+115,П-бензохинон,п-Бензохинон,"1,4-benzoquinone",resolved,high,O=C1C=CC(=O)C=C1,C6H4O2,106-51-4,pubchem,Только регистр приставки.
+116,п-Диметиламинобензальдегид,п-Диметиламинобензальдегид,4-(dimethylamino)benzaldehyde,resolved,high,CN(C)c1ccc(C=O)cc1,C9H11NO,100-10-7,pubchem,
+117,Пропионовый альдегид,Пропионовый альдегид,propanal,resolved,high,CCC=O,C3H6O,123-38-6,pubchem,
+118,Теонил трифтороацетон,Теноилтрифторацетон,thenoyltrifluoroacetone,resolved,high,O=C(CC(=O)C(F)(F)F)c1cccs1,C8H5F3O2S,326-91-0,pubchem,«Теонил» и «трифторо» исправлены.
+119,Тиофенон,Тиофенон,,skipped,low,,,,,«Тиофенон» неоднозначен.
+120,"Циклогесандион-1,2","Циклогександион-1,2","cyclohexane-1,2-dione",resolved,high,O=C1CCCCC1=O,C6H8O2,765-87-7,pubchem,Пропущена «к» в циклогександионе.
+121,Циклопентанон,Циклопентанон,cyclopentanone,resolved,high,O=C1CCCC1,C5H8O,120-92-3,pubchem,
+122,2-аминофенил бензойная кислота,2-аминофенил бензойная кислота,,skipped,low,,,,,«2-Аминофенил бензойная кислота» можно прочитать несколькими способами.
+123,"2-карбокси-3,4-дихлортиофен","2-карбокси-3,4-дихлортиофен","3,4-dichlorothiophene-2-carboxylic acid",resolved,high,O=C(O)c1scc(Cl)c1Cl,C5H2Cl2O2S,61209-02-7,pubchem,
+124,"3,4,9,10-перилентетракарбоновой кислоты 3,4: 9,10-диангидрид","3,4,9,10-перилентетракарбоновой кислоты 3,4: 9,10-диангидрид","perylene-3,4,9,10-tetracarboxylic dianhydride",resolved,high,O=C1OC(=O)c2ccc3c4ccc5c6c(ccc(c7ccc1c2c73)c64)C(=O)OC5=O,C24H8O6,128-69-8,pubchem,
+125,4-нитробензойная кислота,4-нитробензойная кислота,4-nitrobenzoic acid,resolved,high,O=C(O)c1ccc([N+](=O)[O-])cc1,C7H5NO4,62-23-7,pubchem,
+126,CCl3COOH,CCl3COOH,trichloroacetic acid,resolved,high,O=C(O)C(Cl)(Cl)Cl,C2HCl3O2,76-03-9,pubchem,
+127,CH3COOH,CH3COOH,acetic acid,resolved,high,CC(=O)O,C2H4O2,64-19-7,pubchem,
+128,D-винная кислота,D-винная кислота,D-tartaric acid,resolved,high,O=C(O)[C@@H](O)[C@H](O)C(=O)O,C4H6O6,147-71-7,pubchem,
+129,N-фенилантраниловая кислота,N-фенилантраниловая кислота,N-phenylanthranilic acid,resolved,high,O=C(O)c1ccccc1Nc1ccccc1,C13H11NO2,91-40-7,pubchem,
+130,NTA,NTA,nitrilotriacetic acid,resolved,high,O=C(O)CN(CC(=O)O)CC(=O)O,C6H9NO6,139-13-9,pubchem,
+131,Аксолат калия,Оксалат калия,potassium oxalate,resolved,high,O=C([O-])C(=O)[O-].[K+].[K+],C2K2O4,583-52-8,pubchem,«Аксолат» — опечатка.
+132,Антрониловая кислота,Антраниловая кислота,anthranilic acid,resolved,high,Nc1ccccc1C(=O)O,C7H7NO2,118-92-3,pubchem,«Антрониловая».
+133,Бензойная кислота,Бензойная кислота,benzoic acid,resolved,high,O=C(O)c1ccccc1,C7H6O2,65-85-0,pubchem,
+134,Бутилформиат,Бутилформиат,butyl formate,resolved,high,CCCCOC=O,C5H10O2,592-84-7,pubchem,
+135,Винная кислота,Винная кислота,tartaric acid,resolved,medium,O=C(O)[C@H](O)[C@@H](O)C(=O)O,C4H6O6,87-69-4,pubchem,Без D/L; структура винной кислоты из PubChem.
+136,Галловая кислота,Галловая кислота,gallic acid,resolved,high,O=C(O)c1cc(O)c(O)c(O)c1,C7H6O5,149-91-7,pubchem,
+137,Гидразид каприловой кислоты,Гидразид каприловой кислоты,octanehydrazide,resolved,high,CCCCCCCC(=O)NN,C8H18N2O,6304-39-8,pubchem,
+138,Гиппуровая кислота,Гиппуровая кислота,hippuric acid,resolved,high,O=C(O)CNC(=O)c1ccccc1,C9H9NO3,495-69-2,pubchem,
+139,Диметиофталат,Диметилфталат,dimethyl phthalate,resolved,high,COC(=O)c1ccccc1C(=O)OC,C10H10O4,131-11-3,pubchem,«Диметиофталат».
+140,Диэтиленгликольадипат,Диэтиленгликольадипат,,skipped,low,,,,,"Диэтиленгликольадипат может быть и мономером, и полиэфиром."
+141,Диэтилоксолат,Диэтилоксолат,diethyl oxalate,resolved,high,CCOC(=O)C(=O)OCC,C6H10O4,95-92-1,pubchem,
+142,Диэтилфтонат,Диэтилфталат,diethyl phthalate,resolved,high,CCOC(=O)c1ccccc1C(=O)OCC,C12H14O4,84-66-2,pubchem,«Диэтилфтонат».
+143,Изоаминпропионат,Изоамилпропионат,isoamyl propionate,resolved,medium,CCC(=O)OCCC(C)C,C8H16O2,105-68-0,pubchem,«Изоамин» принято как пропущенная «л» в изоамиле.
+144,Изоникотиновая кислота,Изоникотиновая кислота,isonicotinic acid,resolved,high,O=C(O)c1ccncc1,C6H5NO2,55-22-1,pubchem,
+145,Капроновая кислота,Капроновая кислота,hexanoic acid,resolved,high,CCCCCC(=O)O,C6H12O2,142-62-1,pubchem,
+146,М-крезоксиуксусная кислота,м-Крезоксиуксусная кислота,2-(3-methylphenoxy)acetic acid,resolved,high,Cc1cccc(OCC(=O)O)c1,C9H10O3,1643-15-8,pubchem,Только регистр приставки.
+147,М-нитрокоричной кислоты этиловый эфир,М-нитрокоричной кислоты этиловый эфир,ethyl 3-nitrocinnamate,resolved,high,CCOC(=O)/C=C/c1cccc([N+](=O)[O-])c1,C11H11NO4,5396-71-4,pubchem,
+148,Малоновый эфир,Малоновый эфир,diethyl malonate,resolved,high,CCOC(=O)CC(=O)OCC,C7H12O4,105-53-3,pubchem,
+149,Молоновая кислота,Малоновая кислота,malonic acid,resolved,high,O=C(O)CC(=O)O,C3H4O4,141-82-2,pubchem,«Молоновая».
+150,Н-ацетиламинобензойная кислота,Н-ацетиламинобензойная кислота,,skipped,low,,,,,У N-ацетиламинобензойной кислоты не указано положение в кольце.
+151,Нитрит п-нитробензойной кислоты,Нитрит п-нитробензойной кислоты,,skipped,low,,,,,«Нитрит» кислоты неоднозначен (не менял на нитрил).
+152,Ортомуравьиный эфир,Ортомуравьиный эфир,,skipped,low,,,,,"«Ортомуравьиный эфир» не говорит, какой алкил."
+153,П-бромбензойная кислота,п-Бромбензойная кислота,4-bromobenzoic acid,resolved,high,O=C(O)c1ccc(Br)cc1,C7H5BrO2,586-76-5,pubchem,Только регистр приставки.
+154,П-нитрокоричная кислота,п-Нитрокоричная кислота,3-(4-nitrophenyl)prop-2-enoic acid,resolved,high,O=C(O)/C=C/c1ccc([N+](=O)[O-])cc1,C9H7NO4,882-06-4,pubchem,Только регистр приставки.
+155,Пиколиновая кислота,Пиколиновая кислота,picolinic acid,resolved,high,O=C(O)c1ccccn1,C6H5NO2,98-98-6,pubchem,
+156,Пропионовая кислота,Пропионовая кислота,propionic acid,resolved,high,CCC(=O)O,C3H6O2,79-09-4,pubchem,
+157,Салициловая кислота,Салициловая кислота,salicylic acid,resolved,high,O=C(O)c1ccccc1O,C7H6O3,69-72-7,pubchem,
+158,Сульфосалициловая кислота,Сульфосалициловая кислота,sulfosalicylic acid,resolved,medium,O=C(O)c1cc(S(=O)(=O)O)ccc1O,C7H6O6S,97-05-2,pubchem,Обычно 5-сульфосалициловая кислота.
+159,Терефталевая кислота,Терефталевая кислота,terephthalic acid,resolved,high,O=C(O)c1ccc(C(=O)O)cc1,C8H6O4,100-21-0,pubchem,
+160,Тетраэтил ортоформиат,Тетраэтил ортоформиат,,skipped,low,,,,,Тетраэтилортоформиат смешивает ортоформиат (три эфира) и ортокарбонат.
+161,Уретан,Уретан,urethane,resolved,high,CCOC(N)=O,C3H7NO2,51-79-6,pubchem,
+162,Фениоуксусная кислота,Фенилуксусная кислота,phenylacetic acid,resolved,high,O=C(O)Cc1ccccc1,C8H8O2,103-82-2,pubchem,Пропущена «л».
+163,Фталевый ангидрид,Фталевый ангидрид,phthalic anhydride,resolved,high,O=C1OC(=O)c2ccccc21,C8H4O3,85-44-9,pubchem,
+164,Цианоуксусная кислота,Цианоуксусная кислота,cyanoacetic acid,resolved,high,N#CCC(=O)O,C3H3NO2,372-09-8,pubchem,
+165,Цис-коричная кислота,Цис-коричная кислота,cis-cinnamic acid,resolved,high,O=C(O)/C=C\c1ccccc1,C9H8O2,102-94-3,pubchem,
+166,Щавелевая кислота,Щавелевая кислота,oxalic acid,resolved,high,O=C(O)C(=O)O,C2H2O4,144-62-7,pubchem,
+167,Этилкапроат,Этилкапроат,ethyl hexanoate,resolved,high,CCCCCC(=O)OCC,C8H16O2,123-66-0,pubchem,
+168,Этиловый эфир п-оксибензойной кислоты,Этиловый эфир п-оксибензойной кислоты,ethyl 4-hydroxybenzoate,resolved,high,CCOC(=O)c1ccc(O)cc1,C9H10O3,120-47-8,pubchem,
+169,Этилхлороформиат,Этилхлороформиат,ethyl chloroformate,resolved,high,CCOC(=O)Cl,C3H5ClO2,541-41-3,pubchem,
+170,Янтарная кислота,Янтарная кислота,succinic acid,resolved,high,O=C(O)CCC(=O)O,C4H6O4,110-15-6,pubchem,
+171,Янтарный ангидрид,Янтарный ангидрид,succinic anhydride,resolved,high,O=C1CCC(=O)O1,C4H4O3,108-30-5,pubchem,
+172,"1,4-фенилендиамин","1,4-фенилендиамин","benzene-1,4-diamine",resolved,high,Nc1ccc(N)cc1,C6H8N2,106-50-3,pubchem,
+173,1-октиламин,1-октиламин,octan-1-amine,resolved,high,CCCCCCCCN,C8H19N,111-86-4,pubchem,
+174,2-амино-2-метил-1-пропан,2-амино-2-метил-1-пропан,,skipped,low,,,,,"«2-Амино-2-метил-1-пропан» обрывается: неясно, амин или аминоспирт."
+175,2-амино-4-метилфенол,2-амино-4-метилфенол,2-amino-4-methylphenol,resolved,high,Cc1ccc(O)c(N)c1,C7H9NO,95-84-1,pubchem,
+176,2-аминометил-1-пропан,2-аминометил-1-пропан,,skipped,low,,,,,«2-Аминометил-1-пропан» обрывается.
+177,2-фенилхинолин,2-фенилхинолин,2-phenylquinoline,resolved,high,c1ccc(-c2ccc3ccccc3n2)cc1,C15H11N,612-96-4,pubchem,
+178,3-диэтиламинофенол,3-диэтиламинофенол,3-(diethylamino)phenol,resolved,high,CCN(CC)c1cccc(O)c1,C10H15NO,91-68-9,pubchem,
+179,4-гидрокси-3-фенилендиаммония дихлорид,4-гидрокси-3-фенилендиаммония дихлорид,,skipped,low,,,,,Название соли фенилендиаммония составлено неясно.
+180,AIBN,AIBN,azobisisobutyronitrile,resolved,high,CC(C)(C#N)N=NC(C)(C)C#N,C8H12N4,78-67-1,pubchem,
+181,Bu4NHBr,Bu4NHBr,,skipped,low,,,,,Формула Bu4NHBr не совпадает ни с одним обычным реактивом без догадки.
+182,Cyanuric chloride,Cyanuric chloride,cyanuric chloride,resolved,high,Clc1nc(Cl)nc(Cl)n1,C3Cl3N3,108-77-0,pubchem,
+183,DMAP,DMAP,4-dimethylaminopyridine,resolved,high,CN(C)c1ccncc1,C7H10N2,1122-58-3,pubchem,
+184,H2N – OEt ∙ HCl,H2N – OEt ∙ HCl,O-ethylhydroxylamine hydrochloride,resolved,high,CCON.Cl,C2H8ClNO,3332-29-4,pubchem,
+185,imid,imid,imidazole,resolved,high,c1c[nH]cn1,C3H4N2,288-32-4,pubchem,
+186,Me3N∙HCl,Me3N∙HCl,trimethylamine hydrochloride,resolved,high,CN(C)C.Cl,C3H10ClN,593-81-7,pubchem,
+187,"N,N-Дициклогексилкарбодиимид (DCC)","N,N-Дициклогексилкарбодиимид (DCC)","N,N'-dicyclohexylcarbodiimide",resolved,high,C(=NC1CCCCC1)=NC1CCCCC1,C13H22N2,538-75-0,pubchem,
+188,n-аминобензенгидрозид,n-аминобензенгидрозид,,skipped,low,,,,,«n-Аминобензенгидрозид»: неясны положение и точное написание гидразида.
+189,N-метилморфолин,N-метилморфолин,N-methylmorpholine,resolved,high,CN1CCOCC1,C5H11NO,109-02-4,pubchem,
+190,N-метилмочевина,N-метилмочевина,N-methylurea,resolved,high,CNC(N)=O,C2H6N2O,598-50-5,pubchem,
+191,TEMED,TEMED,"N,N,N',N'-tetramethylethylenediamine",resolved,high,CN(C)CCN(C)C,C6H16N2,110-18-9,pubchem,
+192,Амин бромид,Амин бромид,,skipped,low,,,,,«Амин бромид» не называет соединение.
+193,Анилин,Анилин,aniline,resolved,high,Nc1ccccc1,C6H7N,62-53-3,pubchem,
+194,Анилин гидрохлорид,Анилин гидрохлорид,aniline hydrochloride,resolved,high,Cl.Nc1ccccc1,C6H8ClN,142-04-1,pubchem,
+195,Барбитуровая кислота,Барбитуровая кислота,barbituric acid,resolved,high,O=C1CC(=O)NC(=O)N1,C4H4N2O3,67-52-7,pubchem,
+196,Бензидин гидроксохлорид,Бензидина гидрохлорид,benzidine dihydrochloride,resolved,medium,Cl.Cl.Nc1ccc(-c2ccc(N)cc2)cc1,C12H14Cl2N2,531-85-1,pubchem,«Гидроксохлорид»; в банках обычно дигидрохлорид.
+197,Бензилимидазон,Бензилимидазон,,skipped,low,,,,,«Бензилимидазон» неоднозначен.
+198,Бензонитрил,Бензонитрил,benzonitrile,resolved,high,N#Cc1ccccc1,C7H5N,100-47-0,pubchem,
+199,Гексадецилтриметиламмония бромид,Гексадецилтриметиламмония бромид,hexadecyltrimethylammonium bromide,resolved,high,CCCCCCCCCCCCCCCC[N+](C)(C)C.[Br-],C19H42BrN,57-09-0,pubchem,
+200,Диэтаноламин,Диэтаноламин,diethanolamine,resolved,high,OCCNCCO,C4H11NO2,111-42-2,pubchem,
+201,Диэтиламин,Диэтиламин,diethylamine,resolved,high,CCNCC,C4H11N,109-89-7,pubchem,
+202,Изопропиламин,Изопропиламин,isopropylamine,resolved,high,CC(C)N,C3H9N,75-31-0,pubchem,
+203,Калия фталимид,Калия фталимид,potassium phthalimide,resolved,high,O=C1[N-]C(=O)c2ccccc21.[K+],C8H4KNO2,1074-82-4,pubchem,
+204,Малеин гидразид,Малеиновый гидразид,maleic hydrazide,resolved,high,O=c1ccc(=O)[nH][nH]1,C4H4N2O2,123-33-1,pubchem,Слитное химическое имя.
+205,Метил бензоксазон,Метил бензоксазон,,skipped,low,,,,,«Метил бензоксазон» не задаёт изомер.
+206,Метол,Метол,,skipped,high,,,,,"Метол — торговое имя, без отдельной проверки банки структуру не ставил."
+207,Морфолин,Морфолин,morpholine,resolved,high,C1COCCN1,C4H9NO,110-91-8,pubchem,
+208,Нафтиламин альфа,1-Нафтиламин,naphthalen-1-amine,resolved,high,Nc1cccc2ccccc12,C10H9N,134-32-7,pubchem,Порядок слов.
+209,Нитробензол,Нитробензол,nitrobenzene,resolved,high,O=[N+]([O-])c1ccccc1,C6H5NO2,98-95-3,pubchem,
+210,Пиридиний хлорид,Пиридиний хлорид,pyridine hydrochloride,resolved,high,Cl.c1ccncc1,C5H6ClN,628-13-7,pubchem,
+211,Сульфаниловая кислота,Сульфаниловая кислота,sulfanilic acid,resolved,high,Nc1ccc(S(=O)(=O)O)cc1,C6H7NO3S,121-57-3,pubchem,
+212,Тиобарбитуратовая кислота,Тиобарбитуровая кислота,2-thiobarbituric acid,resolved,high,O=C1CC(=O)NC(=S)N1,C4H4N2O2S,504-17-6,pubchem,Лишние буквы в «тиобарбитуратовая».
+213,Триэтиламин,Триэтиламин,triethylamine,resolved,high,CCN(CC)CC,C6H15N,121-44-8,pubchem,
+214,Хинолин,Хинолин,quinoline,resolved,high,c1ccc2ncccc2c1,C9H7N,91-22-5,pubchem,
+215,Boc-Ala-OH,Boc-Ala-OH,Boc-Ala-OH,resolved,high,C[C@H](NC(=O)OC(C)(C)C)C(=O)O,C8H15NO4,15761-38-3,pubchem,
+216,Boc-Phe-OH,Boc-Phe-OH,Boc-Phe-OH,resolved,high,CC(C)(C)OC(=O)N[C@@H](Cc1ccccc1)C(=O)O,C14H19NO4,13734-34-4,pubchem,
+217,D-галоктозамин кислый,D-Галактозамин,D-galactosamine,resolved,medium,N[C@H]1C(O)O[C@H](CO)[C@H](O)[C@@H]1O,C6H13NO5,7535-00-4,pubchem,"«Галоктозамин»; слово «кислый» может означать гидрохлорид, соль не ставил."
+218,D-глюкоза,D-глюкоза,D-glucose,resolved,high,OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O,C6H12O6,50-99-7,pubchem,
+219,D-рибоза,D-рибоза,D-ribose,resolved,high,OC1OC[C@@H](O)[C@@H](O)[C@H]1O,C5H10O5,50-69-1,pubchem,
+220,L-рамноза,L-рамноза,L-rhamnose,resolved,high,C[C@@H]1OC(O)[C@H](O)[C@H](O)[C@H]1O,C6H12O5,3615-41-6,pubchem,
+221,Аробиноза,Арабиноза,arabinose,resolved,high,OC1OC[C@H](O)[C@H](O)[C@H]1O,C5H10O5,5328-37-0,pubchem,«Аробиноза». Конфигурация D/L в названии не указана.
+222,Гуанозин,Гуанозин,guanosine,resolved,high,Nc1nc2c(ncn2[C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)[nH]1,C10H13N5O5,118-00-3,pubchem,
+223,Крахмал,Крахмал,,skipped,high,,,,,"Крахмал — полимер, одной структуры нет."
+224,Лактоза,Лактоза,lactose,resolved,high,OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@H]1O,C12H22O11,5965-66-2,pubchem,
+225,Лизин,Лизин,lysine,resolved,medium,NCCCC[C@H](N)C(=O)O,C6H14N2O2,56-87-1,pubchem,Без L/D.
+226,Мальтоза,Мальтоза,maltose,resolved,high,OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)C(O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O,C12H22O11,69-79-4,pubchem,
+227,Маннит,Маннит,mannitol,resolved,high,OC[C@@H](O)[C@@H](O)[C@H](O)[C@H](O)CO,C6H14O6,69-65-8,pubchem,
+228,Сахароза,Сахароза,sucrose,resolved,high,OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O,C12H22O11,57-50-1,pubchem,
+229,Талоза,Талоза,talose,resolved,medium,OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@H]1O,C6H12O6,2595-98-4,pubchem,Без D/L.
+230,Трегоноза,Трегалоза,trehalose,resolved,high,OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O,C12H22O11,99-20-7,pubchem,«Трегоноза».
+231,Треопин,Треопин,,skipped,low,,,,,"«Треопин» не разобран (треонин, тропин или иное)."
+232,Триптофан,Триптофан,tryptophan,resolved,medium,N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O,C11H12N2O2,73-22-3,pubchem,Без L/D.
+233,Хлоролоза,Хлоралоза,alpha-chloralose,resolved,medium,OC[C@@H](O)[C@H]1O[C@@H]2O[C@H](C(Cl)(Cl)Cl)O[C@@H]2[C@H]1O,C8H11Cl3O6,15879-93-3,pubchem,«Хлоролоза» похоже на хлоралозу; изомер принят как альфа.
+234,"4,4-диоксидфенилсульфон","4,4'-Дигидроксидифенилсульфон",bisphenol S,resolved,medium,O=S(=O)(c1ccc(O)cc1)c1ccc(O)cc1,C12H10O4S,80-09-1,pubchem,"«4,4-Диоксидфенилсульфон» прочитан как бисфенол S, не как сульфон без гидроксилов."
+235,HMPTA,HMPTA,hexamethylphosphoramide,resolved,high,CN(C)P(=O)(N(C)C)N(C)C,C6H18N3OP,680-31-9,pubchem,
+236,Me2S,Me2S,dimethyl sulfide,resolved,high,CSC,C2H6S,75-18-3,pubchem,
+237,MsCl,MsCl,methanesulfonyl chloride,resolved,high,CS(=O)(=O)Cl,CH3ClO2S,124-63-0,pubchem,
+238,MsOH,MsOH,methanesulfonic acid,resolved,high,CS(=O)(=O)O,CH4O3S,75-75-2,pubchem,
+239,n-TsOH,n-TsOH,p-toluenesulfonic acid,resolved,medium,Cc1ccc(S(=O)(=O)O)cc1,C7H8O3S,104-15-4,pubchem,n-TsOH принят как обычная пара-толуолсульфокислота.
+240,N-ацетилтиомочевина,N-ацетилтиомочевина,N-acetylthiourea,resolved,high,CC(=O)NC(N)=S,C3H6N2OS,591-08-2,pubchem,
+241,Ph3P,Ph3P,triphenylphosphine,resolved,high,c1ccc(P(c2ccccc2)c2ccccc2)cc1,C18H15P,603-35-0,pubchem,
+242,pTsCl (тозилхлорид),pTsCl (тозилхлорид),tosyl chloride,resolved,high,Cc1ccc(S(=O)(=O)Cl)cc1,C7H7ClO2S,98-59-9,pubchem,
+243,TsNH2,TsNH2,p-toluenesulfonamide,resolved,high,Cc1ccc(S(N)(=O)=O)cc1,C7H9NO2S,70-55-3,pubchem,
+244,Амилмеркаптан,Амилмеркаптан,pentane-1-thiol,resolved,medium,CCCCCS,C5H12S,110-66-7,pubchem,Амилмеркаптан принят как пентан-1-тиол.
+245,Диаминсульфон,Диаминсульфон,,skipped,low,,,,,«Диаминсульфон» слишком коротко для дапсона или другого изомера.
+246,Дитиоанилин,Дитиоанилин,,skipped,low,,,,,«Дитиоанилин» неоднозначен.
+247,Дихлорметилвинил силан,Дихлорметилвинилсилан,dichloro(methyl)(vinyl)silane,resolved,high,C=C[Si](C)(Cl)Cl,C3H6Cl2Si,124-70-9,pubchem,
+248,Диэтилсульфат,Диэтилсульфат,diethyl sulfate,resolved,high,CCOS(=O)(=O)OCC,C4H10O4S,64-67-5,pubchem,
+249,Метиловый эфир тиоциановой кислоты,Метиловый эфир тиоциановой кислоты,methyl thiocyanate,resolved,high,CSC#N,C2H3NS,556-64-9,pubchem,
+250,Натрия какодилат,Натрия какодилат,sodium cacodylate,resolved,high,C[As](C)(=O)[O-].[Na+],C2H6AsNaO2,124-65-2,pubchem,
+251,С2H5SO3H,С2H5SO3H,ethanesulfonic acid,resolved,high,CCS(=O)(=O)O,C2H6O3S,594-45-6,pubchem,
+252,Тазилнитрозамид,Тазилнитрозамид,,skipped,low,,,,,"«Тазилнитрозамид» похож на тозилнитрозамид или Diazald, но не дословно."
+253,Тиомантин,Тиомантин,,skipped,low,,,,,«Тиомантин» не найден как однозначное имя.
+254,Тиомочевина,Тиомочевина,thiourea,resolved,high,NC(N)=S,CH4N2S,62-56-6,pubchem,
+255,Тиосемикарбазид,Тиосемикарбазид,thiosemicarbazide,resolved,high,NNC(N)=S,CH5N3S,79-19-6,pubchem,
+256,Триизопропил борат,Триизопропил борат,triisopropyl borate,resolved,high,CC(C)OB(OC(C)C)OC(C)C,C9H21BO3,5419-55-6,pubchem,
+257,Триметилборат,Триметилборат,trimethyl borate,resolved,high,COB(OC)OC,C3H9BO3,121-43-7,pubchem,
+258,Триоктифосфиноксид,Триоктилфосфиноксид,trioctylphosphine oxide,resolved,high,CCCCCCCCP(=O)(CCCCCCCC)CCCCCCCC,C24H51OP,78-50-2,pubchem,Пропущена «л».
+259,Триэтилфосфит,Триэтилфосфит,triethyl phosphite,resolved,high,CCOP(OCC)OCC,C6H15O3P,122-52-1,pubchem,
+260,Хлорсульфанил изоцианат,Хлорсульфонилизоцианат,chlorosulfonyl isocyanate,resolved,high,O=C=NS(=O)(=O)Cl,CClNO3S,1189-71-5,pubchem,«Хлорсульфанил».
+261,"2,3-бензофлуорен","2,3-бензофлуорен",benzo[b]fluorene,resolved,medium,c1ccc2c(c1)Cc1cc3ccccc3cc1-2,C17H12,243-17-4,pubchem,"«2,3-Бензофлуорен» сопоставлен с бензо[b]флуореном."
+262,n-tetracosane,n-tetracosane,tetracosane,resolved,high,CCCCCCCCCCCCCCCCCCCCCCCC,C24H50,646-31-1,pubchem,
+263,Ph2O,Ph2O,diphenyl ether,resolved,high,c1ccc(Oc2ccccc2)cc1,C12H10O,101-84-8,pubchem,
+264,Втор-бутилбензол,Втор-бутилбензол,sec-butylbenzene,resolved,high,CCC(C)c1ccccc1,C10H14,135-98-8,pubchem,
+265,Дифенилоксид,Дифенилоксид,diphenyl ether,resolved,high,c1ccc(Oc2ccccc2)cc1,C12H10O,101-84-8,pubchem,
+266,Нафталин,Нафталин,naphthalene,resolved,high,c1ccc2ccccc2c1,C10H8,91-20-3,pubchem,
+267,Норборнилен,Норборнилен,norbornene,resolved,high,C1=C[C@H]2CC[C@@H]1C2,C7H10,498-66-8,pubchem,
+268,Тиоксантен,Тиоксантен,thioxanthene,resolved,high,c1ccc2c(c1)Cc1ccccc1S2,C13H10S,261-31-4,pubchem,
+269,Феноксотиин,Феноксатиин,phenoxathiine,resolved,medium,c1ccc2c(c1)Oc1ccccc1S2,C12H8OS,262-20-4,pubchem,«Феноксотиин».
+270,HCl (соляная кислота),HCl (соляная кислота),hydrochloric acid,resolved,high,Cl,HCl,7647-01-0,pubchem,Формула взята из RDKit.
+271,HF,HF,hydrofluoric acid,resolved,high,F,HF,7664-39-3,pubchem,Формула взята из RDKit.
+272,KOH,KOH,potassium hydroxide,resolved,high,[K+].[OH-],HKO,1310-58-3,pubchem,
+273,Азотная кислота,Азотная кислота,nitric acid,resolved,high,O=[N+]([O-])O,HNO3,7697-37-2,pubchem,
+274,Аммиак водный,Аммиак водный,,skipped,high,,,,,"Водный аммиак — раствор, не одно чистое вещество в SMILES."
+275,Борная кислота,Борная кислота,boric acid,resolved,high,OB(O)O,H3BO3,10043-35-3,pubchem,Формула взята из RDKit.
+276,Гидразингидрат,Гидразингидрат,hydrazine hydrate,resolved,high,NN.O,H6N2O,7803-57-8,pubchem,
+277,Гидроксид кальция,Гидроксид кальция,calcium hydroxide,resolved,high,[Ca+2].[OH-].[OH-],H2CaO2,1305-62-0,pubchem,Формула взята из RDKit.
+278,Гидроксид лития,Гидроксид лития,lithium hydroxide,resolved,high,[Li+].[OH-],HLiO,1310-65-2,pubchem,
+279,Иодная кислота,Иодная кислота,periodic acid,resolved,high,[O-][I+3]([O-])([O-])O.[O-][I+3]([O-])([O-])O.[O-][I+3]([O-])([O-])O,H3I3O12,,pubchem,"Иодная кислота — periodic acid, не иодноватая."
+280,Олеум,Олеум,,skipped,high,,,,,Олеум — раствор SO3 в серной кислоте.
+281,Селеновая кислота,Селеновая кислота,selenic acid,resolved,high,O=[Se](=O)(O)O,H2O4Se,7783-08-6,pubchem,
+282,Серная кислота,Серная кислота,sulfuric acid,resolved,high,O=S(=O)(O)O,H2O4S,7664-93-9,pubchem,
+283,Фосфорная кислота,Фосфорная кислота,phosphoric acid,resolved,high,O=P(O)(O)O,H3O4P,7664-38-2,pubchem,
+284,Фосфорно-вольфрамовая кислота,Фосфорно-вольфрамовая кислота,phosphotungstic acid,resolved,high,O=P(O)(O)O.[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O].[O]=[W](=[O])=[O],H3O40PW12,12067-99-1,pubchem,
+285,Хлорсульфоновая кислота,Хлорсульфоновая кислота,chlorosulfonic acid,resolved,high,O=S(=O)(O)Cl,HClO3S,7790-94-5,pubchem,Формула взята из RDKit.
+286,(NH4)2SO4,(NH4)2SO4,ammonium sulfate,resolved,high,O=S(=O)([O-])[O-].[NH4+].[NH4+],H8N2O4S,7783-20-2,pubchem,
+287,AgNO3,AgNO3,silver nitrate,resolved,high,O=[N+]([O-])[O-].[Ag+],AgNO3,7761-88-8,pubchem,
+288,Al2(SO4)3,Al2(SO4)3,aluminium sulfate,resolved,high,O=S(=O)([O-])[O-].O=S(=O)([O-])[O-].O=S(=O)([O-])[O-].[Al+3].[Al+3],Al2O12S3,10043-01-3,pubchem,
+289,Ba(NO3)2,Ba(NO3)2,barium nitrate,resolved,high,O=[N+]([O-])[O-].O=[N+]([O-])[O-].[Ba+2],BaN2O6,10022-31-8,pubchem,
+290,BaCl2 (хлорид бария),BaCl2 (хлорид бария),barium chloride,resolved,high,[Ba+2].[Cl-].[Cl-],BaCl2,10361-37-2,pubchem,
+291,BaSO4,BaSO4,barium sulfate,resolved,high,O=S(=O)([O-])[O-].[Ba+2],BaO4S,7727-43-7,pubchem,
+292,CaCl2,CaCl2,calcium chloride,resolved,high,[Ca+2].[Cl-].[Cl-],CaCl2,10043-52-4,pubchem,
+293,CaSO4,CaSO4,calcium sulfate,resolved,high,O=S(=O)([O-])[O-].[Ca+2],CaO4S,7778-18-9,pubchem,
+294,Cd(NO3)2,Cd(NO3)2,cadmium nitrate,resolved,high,O=[N+]([O-])[O-].O=[N+]([O-])[O-].[Cd+2],CdN2O6,10325-94-7,pubchem,
+295,CdCl2,CdCl2,cadmium chloride,resolved,high,[Cl][Cd][Cl],CdCl2,10108-64-2,pubchem,
+296,Co(OAc)2,Co(OAc)2,cobalt(II) acetate,resolved,high,CC(=O)[O-].CC(=O)[O-].[Co+2],C4H6CoO4,71-48-7,pubchem,
+297,CoSO4 * 7H2O,CoSO4 * 7H2O,cobalt(II) sulfate heptahydrate,resolved,high,O.O.O.O.O.O.O.O=S(=O)([O-])[O-].[Co+2],H14CoO11S,10026-24-1,pubchem,Формула взята из RDKit.
+298,CuBr2,CuBr2,copper(II) bromide,resolved,high,[Br][Cu][Br],Br2Cu,7789-45-9,pubchem,
+299,"CuCl2∙1,5 DMF","CuCl2∙1,5 DMF",,skipped,low,,,,,"Комплекс CuCl2 с полутора молекулами ДМФА, готовой структуры нет."
+300,CuSO4,CuSO4,copper(II) sulfate,resolved,high,O=S(=O)([O-])[O-].[Cu+2],CuO4S,7758-98-7,pubchem,
+301,FeCl3,FeCl3,iron(III) chloride,resolved,high,[Cl][Fe]([Cl])[Cl],Cl3Fe,7705-08-0,pubchem,
+302,FeSO4,FeSO4,iron(II) sulfate,resolved,high,O=S(=O)([O-])[O-].[Fe+2],FeO4S,7720-78-7,pubchem,
+303,FeSO4*7H2O,FeSO4*7H2O,iron(II) sulfate heptahydrate,resolved,high,O.O.O.O.O.O.O.O=S(=O)([O-])[O-].[Fe+2],H14FeO11S,7782-63-0,pubchem,Формула взята из RDKit.
+304,K2CO3,K2CO3,potassium carbonate,resolved,high,O=C([O-])[O-].[K+].[K+],CK2O3,584-08-7,pubchem,
+305,K2Cr2O7 (калий дихромат),K2Cr2O7 (калий дихромат),potassium dichromate,resolved,high,[K+].[K+].[O]=[Cr](=[O])([O-])[O][Cr](=[O])(=[O])[O-],Cr2K2O7,7778-50-9,pubchem,
+306,K3Fe(CN)6,K3Fe(CN)6,potassium ferricyanide,resolved,high,[C-]#N.[C-]#N.[C-]#N.[C-]#N.[C-]#N.[C-]#N.[Fe+3].[K+].[K+].[K+],C6FeK3N6,13746-66-2,pubchem,
+307,KBr (калий бромистый),KBr (калий бромистый),potassium bromide,resolved,high,[Br-].[K+],BrK,7758-02-3,pubchem,
+308,KBrO3,KBrO3,potassium bromate,resolved,high,[K+].[O-][Br+2]([O-])[O-],BrKO3,7758-01-2,pubchem,
+309,KCrO4,K2CrO4,potassium chromate,resolved,medium,[K+].[K+].[O]=[Cr](=[O])([O-])[O-],CrK2O4,7789-00-6,pubchem,"KCrO4 — несуществующая формула, вероятнее хромат калия."
+310,KH2PO4 (калия фосфат моноосновный),KH2PO4 (калия фосфат моноосновный),potassium dihydrogen phosphate,resolved,high,O=P([O-])(O)O.[K+],H2KO4P,7778-77-0,pubchem,
+311,KI,KI,potassium iodide,resolved,high,[I-].[K+],IK,7681-11-0,pubchem,
+312,KNO3,KNO3,potassium nitrate,resolved,high,O=[N+]([O-])[O-].[K+],KNO3,7757-79-1,pubchem,
+313,KOAc,KOAc,potassium acetate,resolved,high,CC(=O)[O-].[K+],C2H3KO2,127-08-2,pubchem,
+314,KSCN,KSCN,potassium thiocyanate,resolved,high,N#C[S-].[K+],CKNS,333-20-0,pubchem,
+315,Li2CO3,Li2CO3,lithium carbonate,resolved,high,O=C([O-])[O-].[Li+].[Li+],CLi2O3,554-13-2,pubchem,
+316,LiD,LiD,lithium deuteride,resolved,medium,[2H-].[Li+],HLi,13587-16-1,pubchem,
+317,MgF2,MgF2,magnesium fluoride,resolved,high,[F-].[F-].[Mg+2],F2Mg,7783-40-6,pubchem,
+318,MgSO4,MgSO4,magnesium sulfate,resolved,high,O=S(=O)([O-])[O-].[Mg+2],MgO4S,7487-88-9,pubchem,
+319,N2H4*H2SO4,N2H4*H2SO4,hydrazine sulfate,resolved,high,NN.O=S(=O)(O)O,H6N2O4S,10034-93-2,pubchem,
+320,Na2Cr2O7,Na2Cr2O7,sodium dichromate,resolved,high,[Na+].[Na+].[O]=[Cr](=[O])([O-])[O][Cr](=[O])(=[O])[O-],Cr2Na2O7,10588-01-9,pubchem,
+321,Na2S * 9H2O,Na2S * 9H2O,sodium sulfide nonahydrate,resolved,high,O.O.O.O.O.O.O.O.O.[Na+].[Na+].[S-2],H18Na2O9S,1313-84-4,pubchem,
+322,Na2S2O3 (стандарт.),Na2S2O3 (стандарт.),sodium thiosulfate,resolved,high,O=S([O-])([O-])=S.[Na+].[Na+],Na2O3S2,7772-98-7,pubchem,
+323,Na2SiO3,Na2SiO3,sodium silicate,resolved,medium,O=[Si]([O-])[O-].[Na+].[Na+],Na2O3Si,1344-09-8,pubchem,Состав силиката натрия переменный; взята обычная запись PubChem.
+324,Na2SO4,Na2SO4,sodium sulfate,resolved,high,O=S(=O)([O-])[O-].[Na+].[Na+],Na2O4S,7757-82-6,pubchem,
+325,NaBr,NaBr,sodium bromide,resolved,high,[Br-].[Na+],BrNa,7647-15-6,pubchem,
+326,NaClO4,NaClO4,sodium perchlorate,resolved,high,[Na+].[O-][Cl+3]([O-])([O-])[O-],ClNaO4,7601-89-0,pubchem,
+327,NaF,NaF,sodium fluoride,resolved,high,[F-].[Na+],FNa,7681-49-4,pubchem,
+328,NaH2PO4,NaH2PO4,sodium dihydrogen phosphate,resolved,high,O=P([O-])(O)O.[Na+],H2NaO4P,7558-80-7,pubchem,
+329,NaI,NaI,sodium iodide,resolved,high,[I-].[Na+],INa,7681-82-5,pubchem,
+330,NaN3,NaN3,sodium azide,resolved,high,[N-]=[N+]=[N-].[Na+],N3Na,26628-22-8,pubchem,
+331,NaNO2 (нитрит натрия),NaNO2 (нитрит натрия),sodium nitrite,resolved,high,O=N[O-].[Na+],NNaO2,7632-00-0,pubchem,
+332,NH4Cl,NH4Cl,ammonium chloride,resolved,high,[Cl-].[NH4+],H4ClN,12125-02-9,pubchem,Формула взята из RDKit.
+333,Ni(ClO4)2,Ni(ClO4)2,nickel(II) perchlorate,resolved,high,[Ni+2].[O-][Cl+3]([O-])([O-])[O-].[O-][Cl+3]([O-])([O-])[O-],Cl2NiO8,13637-71-3,pubchem,
+334,NiSO4 * 7H2O,NiSO4 * 7H2O,nickel(II) sulfate heptahydrate,resolved,high,O.O.O.O.O.O.O.O=S(=O)([O-])[O-].[Ni+2],H14NiO11S,10101-98-1,pubchem,
+335,Pb(OAc)2,Pb(OAc)2,lead(II) acetate,resolved,high,CC(=O)[O-].CC(=O)[O-].[Pb+2],C4H6O4Pb,301-04-2,pubchem,
+336,PBr3,PBr3,phosphorus tribromide,resolved,high,BrP(Br)Br,Br3P,7789-60-8,pubchem,
+337,PCC,PCC,pyridinium chlorochromate,resolved,high,[O]=[Cr](=[O])([O-])[Cl].c1cc[nH+]cc1,C5H6ClCrNO3,,cir,
+338,PCl5,PCl5,phosphorus pentachloride,resolved,high,ClP(Cl)(Cl)(Cl)Cl,Cl5P,10026-13-8,pubchem,
+339,SnCl2,SnCl2,tin(II) chloride,resolved,high,[Cl][Sn][Cl],Cl2Sn,7772-99-8,pubchem,
+340,TiCl4,TiCl4,titanium tetrachloride,resolved,high,[Cl][Ti]([Cl])([Cl])[Cl],Cl4Ti,7550-45-0,pubchem,
+341,Zn(OAc)2,Zn(OAc)2,zinc acetate,resolved,high,CC(=O)[O-].CC(=O)[O-].[Zn+2],C4H6O4Zn,557-34-6,pubchem,
+342,ZnCl2,ZnCl2,zinc chloride,resolved,high,[Cl][Zn][Cl],Cl2Zn,7646-85-7,pubchem,
+343,ZrOCl2,ZrOCl2,zirconyl chloride,resolved,high,[Cl-].[Cl-].[O]=[Zr+2],Cl2OZr,7699-43-6,pubchem,
+344,Ацетат аммония,Ацетат аммония,ammonium acetate,resolved,high,CC(=O)[O-].[NH4+],C2H7NO2,631-61-8,pubchem,
+345,Ацетат натрия,Ацетат натрия,sodium acetate,resolved,high,CC(=O)[O-].[Na+],C2H3NaO2,,pubchem,
+346,Ванадат аммония (аммоний ванадиевокислый),Ванадат аммония (аммоний ванадиевокислый),ammonium metavanadate,resolved,high,[NH4+].[O]=[V](=[O])[O-],H4NO3V,7803-55-6,pubchem,
+347,Гидрид лития,Гидрид лития,lithium hydride,resolved,high,[H-].[Li+],HLi,7580-67-8,pubchem,
+348,Гидрокарбонат натрия,Гидрокарбонат натрия,sodium bicarbonate,resolved,high,O=C([O-])O.[Na+],CHNaO3,144-55-8,pubchem,
+349,Дитионит натрия,Дитионит натрия,sodium dithionite,resolved,high,O=S([O-])S(=O)[O-].[Na+].[Na+],Na2O4S2,7775-14-6,pubchem,
+350,Дихромат аммония,Дихромат аммония,ammonium dichromate,resolved,high,[NH4+].[NH4+].[O]=[Cr](=[O])([O-])[O][Cr](=[O])(=[O])[O-],H8Cr2N2O7,7789-09-5,pubchem,Формула взята из RDKit.
+351,Иодат натрия,Иодат натрия,sodium iodate,resolved,high,[Na+].[O-][I+2]([O-])[O-],INaO3,7681-55-2,pubchem,
+352,Кобальт виннокислый,Кобальт виннокислый,,skipped,low,,,,,«Кобальт виннокислый»: не указаны степень окисления и форма тартрата.
+353,Метадисульфит натрия,Метабисульфит натрия,sodium metabisulfite,resolved,high,O=S([O-])S(=O)(=O)[O-].[Na+].[Na+],Na2O5S2,7681-57-4,pubchem,«Метадисульфит».
+354,Натрий виннокислый,Натрий виннокислый,sodium tartrate,resolved,medium,O=C([O-])[C@H](O)[C@@H](O)C(=O)[O-].[Na+].[Na+],C4H4Na2O6,868-18-8,pubchem,Без указания рацемата или оптического изомера.
+355,Натрий серноватистокислый,Натрий серноватистокислый,sodium thiosulfate,resolved,high,O=S([O-])([O-])=S.[Na+].[Na+],Na2O3S2,7772-98-7,pubchem,Старое имя серноватистокислого натрия.
+356,Натрия нитропруссид,Натрия нитропруссид,sodium nitroprusside,resolved,high,O.O.[C-]#N.[C-]#N.[C-]#N.[C-]#N.[C-]#N.[Fe+4].[N-]=O.[Na+].[Na+],C5H4FeN6Na2O3,13755-38-9,pubchem,
+357,Нитрат висмута 3,Нитрат висмута(III),bismuth(III) nitrate,resolved,high,O=[N+]([O-])[O-].O=[N+]([O-])[O-].O=[N+]([O-])[O-].[BiH6+3],H6BiN3O9,,cir,
+358,Оксалат натрия,Оксалат натрия,sodium oxalate,resolved,high,O=C([O-])C(=O)[O-].[Na+].[Na+],C2Na2O4,62-76-0,pubchem,
+359,Персульфат аммония,Персульфат аммония,ammonium persulfate,resolved,high,O=S(=O)([O-])OOS(=O)(=O)[O-].[NH4+].[NH4+],H8N2O8S2,7727-54-0,pubchem,
+360,Сульфат железа,Сульфат железа,,skipped,low,,,,,«Сульфат железа» не указывает Fe(II) или Fe(III); оба уже есть отдельно формулами.
+361,Сульфурилхлорид,Сульфурилхлорид,sulfuryl chloride,resolved,high,O=S(=O)(Cl)Cl,Cl2O2S,7791-25-5,pubchem,
+362,Тартрат калия,Тартрат калия,potassium tartrate,resolved,medium,O=C([O-])[C@H](O)[C@@H](O)C(=O)[O-].[K+].[K+],C4H4K2O6,921-53-9,pubchem,
+363,Фосфорхлорокись,Хлорокись фосфора,phosphoryl chloride,resolved,high,O=P(Cl)(Cl)Cl,Cl3OP,10025-87-3,pubchem,«Фосфорхлорокись».
+364,Хлорат калия,Хлорат калия,potassium chlorate,resolved,high,[K+].[O-][Cl+2]([O-])[O-],ClKO3,3811-04-9,pubchem,
+365,Хлорит натрия,Хлорит натрия,sodium chlorite,resolved,high,[Na+].[O-][Cl+][O-],ClNaO2,7758-19-2,pubchem,
+366,Хромокалиевые квасцы,Хромокалиевые квасцы,chromium potassium sulfate dodecahydrate,resolved,high,O.O.O.O.O.O.O.O.O.O.O.O.O=S(=O)([O-])[O-].O=S(=O)([O-])[O-].[Cr+3].[K+],H24CrKO20S2,7788-99-0,pubchem,Формула взята из RDKit.
+367,Церий сульфат,Церий сульфат,,skipped,low,,,,,У сульфата церия не указана степень окисления.
+368,Цирконий нитрат,Цирконий нитрат,,skipped,low,,,,,У нитрата циркония не указан точный состав.
+369,Цитрат натрия,Цитрат натрия,sodium citrate,resolved,medium,O=C([O-])CC(O)(CC(=O)[O-])C(=O)[O-].[Na+].[Na+].[Na+],C6H5Na3O7,68-04-2,pubchem,Число катионов натрия в названии не указано.
+370,Al2O3,Al2O3,aluminium oxide,resolved,high,[Al+3].[Al+3].[O-2].[O-2].[O-2],Al2O3,1344-28-1,pubchem,
+371,As2O3,As2O3,arsenic trioxide,resolved,high,[As+3].[As+3].[O-2].[O-2].[O-2],As2O3,1327-53-3,pubchem,
+372,B2O3 (оксид бора),B2O3 (оксид бора),boron trioxide,resolved,high,O=BOB=O,B2O3,,pubchem,
+373,CaO,CaO,calcium oxide,resolved,high,[O]=[Ca],CaO,1305-78-8,pubchem,
+374,Cr2O3,Cr2O3,chromium(III) oxide,resolved,high,[O]=[Cr][O][Cr]=[O],Cr2O3,1308-38-9,pubchem,
+375,CrO3,CrO3,chromium trioxide,resolved,high,[O]=[Cr](=[O])=[O],CrO3,1333-82-0,pubchem,
+376,CuO,CuO,copper(II) oxide,resolved,high,[Cu+2].[O-2],CuO,1317-38-0,pubchem,
+377,Er(OH)3,Er(OH)3,erbium(III) hydroxide,resolved,high,O.O.O.[Er],H6ErO3,,pubchem,Формула взята из RDKit.
+378,Fe2O3,Fe2O3,iron(III) oxide,resolved,high,[O]=[Fe][O][Fe]=[O],Fe2O3,,cir,
+379,MgO,MgO,magnesium oxide,resolved,high,[O]=[Mg],MgO,1309-48-4,pubchem,
+380,P2O5,P2O5,phosphorus pentoxide,resolved,high,O=P(=O)OP(=O)=O,O5P2,1314-56-3,pubchem,
+381,PbO2,PbO2,lead(IV) oxide,resolved,high,[O]=[Pb]=[O],O2Pb,1309-60-0,pubchem,
+382,SiO2,SiO2,silicon dioxide,resolved,high,O=[Si]=O,O2Si,7631-86-9,pubchem,
+383,Бензоил пероксид,Пероксид бензоила,benzoyl peroxide,resolved,high,O=C(OOC(=O)c1ccccc1)c1ccccc1,C14H10O4,94-36-0,pubchem,Порядок слов.
+384,Вольфрам оксид,Оксид вольфрама(VI),tungsten trioxide,resolved,medium,[O]=[W](=[O])=[O],O3W,1314-35-8,pubchem,Без степени окисления принят как WO3.
+385,Окись гадолиния,Оксид гадолиния,gadolinium oxide,resolved,high,[Gd+3].[Gd+3].[O-2].[O-2].[O-2],Gd2O3,12064-62-9,pubchem,«Окись» заменена на оксид.
+386,Окись гольмия,Оксид гольмия,holmium oxide,resolved,high,[Ho+3].[Ho+3].[O-2].[O-2].[O-2],Ho2O3,39455-61-3,pubchem,
+387,Окись диспрозия,Оксид диспрозия,dysprosium oxide,resolved,high,[Dy+3].[Dy+3].[O-2].[O-2].[O-2],Dy2O3,1308-87-8,pubchem,
+388,Окись лантана,Оксид лантана,lanthanum oxide,resolved,high,[La+3].[La+3].[O-2].[O-2].[O-2],La2O3,1312-81-8,pubchem,
+389,Окись тербия,Оксид тербия,terbium oxide,unresolved,low,,,12738-76-0,,"PubChem вернул незаряженный фрагмент [O-2].[Tb], это не Tb2O3. Структуру не записал, CAS оставил."
+390,Окись тория,Оксид тория,thorium oxide,resolved,high,[O]=[Th]=[O],O2Th,1314-20-1,pubchem,
+391,Окись тулия,Оксид тулия,thulium oxide,resolved,high,[O-2].[O-2].[O-2].[Tm+3].[Tm+3],O3Tm2,12036-44-1,pubchem,
+392,Окись эрбия,Оксид эрбия,erbium oxide,resolved,high,[Er+3].[Er+3].[O-2].[O-2].[O-2],Er2O3,12645-29-3,pubchem,
+393,Перекись водорода,Пероксид водорода,hydrogen peroxide,resolved,high,OO,H2O2,7722-84-1,pubchem,
+394,Ртути окись красная,Оксид ртути(II),mercury(II) oxide,resolved,high,[O]=[Hg],HgO,21908-53-2,pubchem,Красная форма — тот же HgO.
+395,Al гранулы,Al гранулы,aluminum,resolved,high,[Al],Al,7429-90-5,pubchem,
+396,Ca,Ca,calcium,resolved,high,[Ca],Ca,7440-70-2,pubchem,
+397,Fe,Fe,iron,resolved,high,[Fe],Fe,7439-89-6,pubchem,
+398,K,K,potassium,resolved,high,[K],K,7440-09-7,pubchem,
+399,Li,Li,lithium,resolved,high,[Li],Li,7439-93-2,pubchem,
+400,S,S,sulfur,resolved,high,[S],S,7704-34-9,pubchem,
+401,Иод,Иод,iodine,resolved,high,II,I2,7553-56-2,pubchem,
+402,Магний,Магний,magnesium,resolved,high,[Mg],Mg,7439-95-4,pubchem,
+403,Магний стружка,Магний стружка,magnesium,resolved,high,[Mg],Mg,7439-95-4,pubchem,Та же стружка магния.
+404,Медная стружка,Медная стружка,copper,resolved,high,[Cu],Cu,7440-50-8,pubchem,
+405,Сплав Ni + Al,Сплав Ni + Al,,skipped,high,,,,,"Сплав никель–алюминий, не одно вещество."
+406,Сплав розе,Сплав Розе,,skipped,high,,,,,"Сплав, смесь металлов. Только регистр."
+407,Цинковая пыль,Цинковая пыль,zinc,resolved,high,[Zn],Zn,7440-66-6,pubchem,
+408,Чугун,Чугун,,skipped,high,,,,,Чугун — сплав.
+409,"9-фенил-2,3,7-тригидро-6-флуорон","9-Фенил-2,3,7-тригидрокси-6-флуорон","9-phenyl-2,3,7-trihydroxy-6-fluorone",resolved,medium,O=c1cc2oc3cc(O)c(O)cc3c(-c3ccccc3)c-2cc1O,C19H12O5,975-17-7,pubchem,В «тригидро» не хватает «кси»: это фенилфлуорон.
+410,C24H28N3,C24H28N3,,skipped,low,,,,,Формула C24H28N3 не соответствует нейтральной молекуле.
+411,Orcein,Orcein,,skipped,high,,,,,Орсеин — смесь красителей.
+412,Бериллон,Бериллон,,skipped,high,,,,,Бериллон — торговое имя индикатора.
+413,Бромтимоловый синий,Бромтимоловый синий,bromothymol blue,resolved,high,Cc1c(C2(c3cc(C(C)C)c(O)c(Br)c3C)OS(=O)(=O)c3ccccc32)cc(C(C)C)c(O)c1Br,C27H28Br2O5S,76-59-5,pubchem,
+414,Бромфеноловый синий,Бромфеноловый синий,bromophenol blue,resolved,high,O=S1(=O)OC(c2cc(Br)c(O)c(Br)c2)(c2cc(Br)c(O)c(Br)c2)c2ccccc21,C19H10Br4O5S,115-39-9,pubchem,
+415,Дитизон,Дитизон,dithizone,resolved,high,S=C(N=Nc1ccccc1)NNc1ccccc1,C13H12N4S,60-10-6,pubchem,
+416,Крезоловый красный,Крезоловый красный,cresol red,resolved,high,Cc1cc(C2(c3ccc(O)c(C)c3)OS(=O)(=O)c3ccccc32)ccc1O,C21H18O5S,1733-12-6,pubchem,
+417,Метиленовый красный,Метиленовый красный,,skipped,low,,,,,"«Метиленовый красный» не равен ни метиловому красному, ни метиленовому синему."
+418,Метиловый красный,Метиловый красный,methyl red,resolved,high,CN(C)c1ccc(N=Nc2ccccc2C(=O)O)cc1,C15H15N3O2,493-52-7,pubchem,
+419,Метилоранж,Метилоранж,methyl orange,resolved,high,CN(C)c1ccc(N=Nc2ccc(S(=O)(=O)[O-])cc2)cc1.[Na+],C14H14N3NaO3S,547-58-0,pubchem,
+420,Нейтральный красный,Нейтральный красный,neutral red,resolved,high,Cc1cc2nc3ccc(N(C)C)cc3nc2cc1N.Cl,C15H17ClN4,553-24-2,pubchem,
+421,Нингидрин,Нингидрин,ninhydrin,resolved,high,O=C1c2ccccc2C(=O)C1(O)O,C9H6O4,485-47-2,pubchem,
+422,Прочный синий B соль,Прочный синий B соль,,skipped,high,,,,,Прочный синий B — торговая марка соли диазония.
+423,Стандарт-титры пакет,Стандарт-титры пакет,,skipped,high,,,,,"Набор стандарт-титров, не одно вещество."
+424,Судан чёрный,Судан чёрный,Sudan Black B,resolved,high,CC1(C)Nc2cccc3c(N=Nc4ccc(N=Nc5ccccc5)c5ccccc45)ccc(c23)N1,C29H24N6,4197-25-5,pubchem,
+425,Фенил флуорон,Фенилфлуорон,"9-phenyl-2,3,7-trihydroxy-6-fluorone",resolved,high,O=c1cc2oc3cc(O)c(O)cc3c(-c3ccccc3)c-2cc1O,C19H12O5,975-17-7,pubchem,
+426,Флуоресцеин,Флуоресцеин,fluorescein,resolved,high,O=C1OC2(c3ccc(O)cc3Oc3cc(O)ccc32)c2ccccc21,C20H12O5,2321-07-5,pubchem,
+427,Фуксеин аловый,Фуксеин аловый,,skipped,low,,,,,«Фуксеин аловый» не разобран до одного красителя.
+428,Фуксин основной,Фуксин основной,basic fuchsin,resolved,high,Nc1ccc([C+](c2ccc(N)cc2)c2ccc(N)cc2)cc1.[Cl-],C19H18ClN3,,cir,
+429,Хромовый тёмно-синий,Хромовый тёмно-синий,,skipped,high,,,,,Хромовый тёмно-синий — торговое имя индикатора.
+430,Эритрозин B,Эритрозин B,erythrosin B,resolved,high,O=C1OC2(c3ccccc31)c1cc(I)c(O)c(I)c1Oc1c2cc(I)c(O)c1I,C20H8I4O5,16423-68-0,pubchem,
+431,Al2O3 (нейтр),Al2O3 (нейтр),aluminium oxide,resolved,high,[Al+3].[Al+3].[O-2].[O-2].[O-2],Al2O3,1344-28-1,pubchem,Нейтральная окись алюминия для хроматографии — тот же Al2O3.
+432,Epone 812,Epon 812,,skipped,high,,,,,"Опечатка Epone. Торговая смола, смесь."
+433,PEG-10000,PEG-10000,,skipped,high,,,,,PEG-10000 — полимер с распределением масс.
+434,PEG-6000,PEG-6000,,skipped,high,,,,,PEG-6000 — полимер.
+435,PEG-diacrilate,PEG-диакрилат,,skipped,high,,,,,"Опечатка diacrilate. Полимер, не одна молекула."
+436,Поламид,Полиамид,,skipped,medium,,,,,«Поламид» принят как полиамид. Полимер.
+437,Полиэтиленгликоль метиловый эфир,Полиэтиленгликоль метиловый эфир,,skipped,high,,,,,Метиловый эфир ПЭГ — полимер.
+438,Силикогель,Силикагель,,skipped,high,,,,,"«Силикогель». Материал, не одна молекула. SiO2 есть отдельной строкой."
+439,Силконовое масло,Силиконовое масло,,skipped,high,,,,,«Силконовое». Смесь полимера.
+440,Уголь марки БАУ-А,Уголь марки БАУ-А,,skipped,high,,,,,Уголь БАУ-А — материал.
+441,Целлюлоза,Целлюлоза,,skipped,high,,,,,Целлюлоза — полимер.
+442,Цеолит,Цеолит,,skipped,high,,,,,Цеолит — материал переменного состава.
+443,9x7,9x7,,skipped,low,,,,,"Шифр «9x7», вещество не названо."
+444,???,???,,skipped,low,,,,,Название «???».
+445,C5H15I,C5H15I,,skipped,low,,,,,Формула C5H15I химически не сходится.
+446,dislyne,dislyne,,skipped,low,,,,,«dislyne» не разобрано.
+447,Seristar CX SX383,Seristar CX SX383,,skipped,low,,,,,Торговое имя Seristar CX SX383.
+448,"SV9, UKV2, LiGV","SV9, UKV2, LiGV",,skipped,low,,,,,"Шифры SV9, UKV2, LiGV."
+449,Адгезивная вода,Адгезивная вода,,skipped,low,,,,,«Адгезивная вода» не разобрана.
+450,Арселон в олеуме,Арселон в олеуме,,skipped,low,,,,,«Арселон в олеуме» — смесь неизвестного состава.
+451,Ацетонитрил + NH3,Ацетонитрил + NH3,,skipped,high,,,,,Смесь ацетонитрила и аммиака.
+452,Вторбути,Вторбути,,skipped,low,,,,,Обрывок «Вторбути».
+453,Газ в баночках,Газ в баночках,,skipped,low,,,,,«Газ в баночках» без формулы.
+454,Диизопро,Диизопро,,skipped,low,,,,,Обрывок «Диизопро».
+455,Динон,Динон,,skipped,low,,,,,«Динон» не разобран.
+456,ДЭФА,ДЭФА,,skipped,low,,,,,Сокращение ДЭФА неоднозначно.
+457,Коробка с ампулами,Коробка с ампулами,,skipped,low,,,,,Коробка с ампулами без подписи.
+458,Мофролин,Мофролин,,skipped,low,,,,,"«Мофролин» похож на морфолин, но это не то же написание; морфолин уже есть отдельно."
+459,Р-в Голубева,Р-в Голубева,,skipped,low,,,,,«Реактив Голубева» без расшифровки состава.
+460,Фенилон-Cu,Фенилон-Cu,,skipped,low,,,,,"Фенилон-Cu — материал или комплекс, не одна структура."
+461,Фенон,Фенон,,skipped,low,,,,,«Фенон» неоднозначен.
+462,Янтрон,Антрон,anthrone,resolved,medium,O=C1c2ccccc2Cc2ccccc21,C14H10O,90-44-8,pubchem,«Янтрон» похож на антрон.
+463,Вискозиметры,Вискозиметры,,skipped,high,,,,,Посуда.
+464,Водоструйныые насосы + пробки,Водоструйные насосы + пробки,,skipped,high,,,,,Двойная «ы». Оборудование.
+465,Воронки бюхнера,Воронки Бюхнера,,skipped,high,,,,,Посуда.
+466,Грязная посуда,Грязная посуда,,skipped,high,,,,,Посуда.
+467,Грязные воронки Бюхнера,Грязные воронки Бюхнера,,skipped,high,,,,,Посуда.
+468,Колбы Бунзена,Колбы Бунзена,,skipped,high,,,,,"Посуда, регистр."
+469,Колбы бунзена 5000,Колбы Бунзена 5000,,skipped,high,,,,,"Посуда, регистр."
+470,Пипетки,Пипетки,,skipped,high,,,,,Посуда.
+471,Пустые пластиковые канистры,Пустые пластиковые канистры,,skipped,high,,,,,"Тара, не реактив."
+472,Реактор 5л,Реактор 5л,,skipped,high,,,,,Оборудование.
+473,Термометры,Термометры,,skipped,high,,,,,Оборудование.
+474,Холодильники для растворов,Холодильники для растворов,,skipped,high,,,,,"Посуда или оборудование, не реактив."

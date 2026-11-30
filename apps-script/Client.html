@@ -1,0 +1,909 @@
+<script>
+(function () {
+  var boot = window.BOOT || { email: '', role: 'user', name: '' };
+  var state = {
+    tab: 'search',
+    adminSection: 'reagents',
+    last: null,
+    editing: null,
+    includeHidden: true,
+    missingAdmin: false,
+    busy: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function toast(message) {
+    var node = $('toast');
+    node.hidden = false;
+    node.textContent = message;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { node.hidden = true; }, 4200);
+  }
+  function server(payload) {
+    return new Promise(function (resolve, reject) {
+      google.script.run
+        .withSuccessHandler(function (result) { resolve(result || { ok: false, error: 'Пустой ответ' }); })
+        .withFailureHandler(function (err) { reject(err); })
+        .api(payload);
+    });
+  }
+  async function call(payload) {
+    state.busy = true;
+    try {
+      var result = await server(payload);
+      if (result && result.reason && result.ok === false && result.error === 'Нет доступа') {
+        toast('Нет доступа');
+      }
+      return result;
+    } catch (err) {
+      toast(err && err.message ? err.message : 'Нет связи с таблицей');
+      return { ok: false, error: 'Нет связи с таблицей' };
+    } finally {
+      state.busy = false;
+    }
+  }
+  function formatTs(iso) {
+    if (!iso) return '';
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return String(iso);
+    try {
+      return date.toLocaleString('ru-RU', { timeZone: 'Europe/Moscow', hour12: false });
+    } catch (err) {
+      return date.toLocaleString('ru-RU');
+    }
+  }
+  function unitOptions(selected) {
+    var units = [['mg', 'мг'], ['g', 'г'], ['kg', 'кг'], ['mL', 'мл'], ['L', 'л']];
+    return units.map(function (pair) {
+      return '<option value="' + pair[0] + '"' + (pair[0] === selected ? ' selected' : '') + '>' + pair[1] + '</option>';
+    }).join('');
+  }
+
+  function shell() {
+    return '' +
+      '<div class="wrap">' +
+        '<header class="top">' +
+          '<h1 class="brand"><span>Лаборатория</span>Инвентарь реактивов</h1>' +
+          '<div class="who">' + esc(boot.email) + '<div class="role">' + (boot.role === 'admin' ? 'администратор' : 'пользователь') + '</div></div>' +
+        '</header>' +
+        '<section id="view-search">' +
+          '<div class="panel">' +
+            '<label class="field" for="q">Название, синоним, CAS или формула</label>' +
+            '<input id="q" autocomplete="off" enterkeyhint="search" placeholder="например, этанол или C2H6O">' +
+            '<div class="actions">' +
+              '<button type="button" class="primary" id="do-search">Найти</button>' +
+              '<button type="button" class="ghost" id="show-all">Все реактивы</button>' +
+              (boot.canAdd ? '<button type="button" class="ghost" data-act="add-reagent">Добавить вещество</button>' : '') +
+            '</div>' +
+            '<label class="choice"><input type="checkbox" id="only-missing"> Только без структуры</label>' +
+            '<details class="structure" id="structure">' +
+              '<summary>Поиск по структуре</summary>' +
+              '<p class="hint">Нарисуйте молекулу или вставьте SMILES. Точное совпадение ищет ту же структуру, даже если SMILES записан иначе. Подструктура ищет этот фрагмент внутри молекулы: бензольное кольцо найдёт толуол и фенол.</p>' +
+              '<div id="jsme-box"></div>' +
+              '<p id="jsme-note" class="hint" hidden>Редактор не загрузился. Вставьте SMILES ниже. Бензол: c1ccccc1</p>' +
+              '<label class="field" for="smiles">SMILES</label>' +
+              '<input id="smiles" autocomplete="off" placeholder="c1ccccc1">' +
+              '<div class="choice">' +
+                '<label><input type="radio" name="mode" value="substructure" checked> Подструктура</label>' +
+                '<label><input type="radio" name="mode" value="exact"> Точное совпадение</label>' +
+              '</div>' +
+              '<div class="actions">' +
+                '<button type="button" class="ghost" id="from-editor">Взять SMILES из редактора</button>' +
+                '<button type="button" class="primary" id="do-structure">Искать структуру</button>' +
+              '</div>' +
+              '<p id="query-formula" class="hint"></p>' +
+            '</details>' +
+          '</div>' +
+          '<div id="results"></div>' +
+        '</section>' +
+        '<section id="view-admin" hidden></section>' +
+      '</div>' +
+      '<nav class="nav">' +
+        '<button type="button" class="nav-btn active" data-tab="search">Поиск</button>' +
+        (boot.role === 'admin' ? '<button type="button" class="nav-btn" data-tab="admin">Админ</button>' : '') +
+      '</nav>' +
+      '<div id="modal"></div>';
+  }
+
+  function mount() {
+    $('app').innerHTML = shell();
+    $('app').addEventListener('click', onClick);
+    $('app').addEventListener('change', function (event) {
+      if (event.target && event.target.id === 'show-hidden') {
+        state.includeHidden = !!event.target.checked;
+        state.editing = null;
+        fillAdmin();
+      }
+      if (event.target && event.target.id === 'only-missing-admin') {
+        state.missingAdmin = !!event.target.checked;
+        state.editing = null;
+        fillAdmin();
+      }
+      if (event.target && event.target.id === 'only-missing') {
+        textSearch($('q').value);
+      }
+    });
+    $('q').addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        textSearch($('q').value);
+      }
+    });
+    var structure = $('structure');
+    structure.addEventListener('toggle', function () {
+      if (structure.open) ensureJsme();
+    });
+    if (window.matchMedia('(min-width: 800px)').matches) $('q').focus();
+  }
+
+  function ensureJsme() {
+    if (window.__jsmeBooted) return;
+    window.__jsmeBooted = true;
+    window.jsmeOnLoad = function () {
+      try {
+        var width = Math.max(280, $('jsme-box').clientWidth || 320);
+        window._jsme = new JSApplet.JSME('jsme-box', width + 'px', '300px', {
+          options: 'canonize,nostereo,noautoez,removehs'
+        });
+        $('jsme-note').hidden = true;
+      } catch (err) {
+        $('jsme-note').hidden = false;
+      }
+    };
+    var script = document.createElement('script');
+    script.src = 'https://jsme-editor.github.io/dist/jsme/jsme.nocache.js';
+    script.onerror = function () { $('jsme-note').hidden = false; };
+    document.head.appendChild(script);
+    setTimeout(function () {
+      if (!window._jsme) $('jsme-note').hidden = false;
+    }, 8000);
+  }
+
+  function currentMode() {
+    var picked = document.querySelector('input[name="mode"]:checked');
+    return picked ? picked.value : 'substructure';
+  }
+  function editorSmiles() {
+    if (window._jsme) {
+      try {
+        var drawn = window._jsme.smiles();
+        if (drawn) return String(drawn).trim();
+      } catch (err) {}
+    }
+    return '';
+  }
+
+  async function textSearch(query) {
+    var missing = $('only-missing') && $('only-missing').checked;
+    state.last = { type: 'text', query: query, missingStructure: missing };
+    $('results').innerHTML = '<p class="hint">Ищем…</p>';
+    var result = await call({ action: 'searchText', query: query, missingStructure: !!missing });
+    if (!result.ok) {
+      $('results').innerHTML = '<p class="error">' + esc(result.error) + '</p>';
+      return;
+    }
+    renderResults(result);
+  }
+  async function structureSearch() {
+    var typed = $('smiles').value.trim();
+    var drawn = editorSmiles();
+    var smiles = typed || drawn;
+    if (!typed && drawn) $('smiles').value = drawn;
+    if (!smiles) {
+      toast('Нарисуйте структуру или вставьте SMILES');
+      return;
+    }
+    if (window.InventoryLogic) {
+      var prepared = InventoryLogic.prepareMolecule(smiles);
+      if (!prepared.ok) {
+        toast(prepared.error);
+        return;
+      }
+      $('query-formula').textContent = 'Формула запроса: ' + InventoryLogic.prettyFormula(prepared.formula);
+    }
+    var text = $('q').value.trim();
+    state.last = { type: 'structure', smiles: smiles, mode: currentMode(), text: text };
+    $('results').innerHTML = '<p class="hint">Сравниваем структуры…</p>';
+    var result = await call({ action: 'searchStructure', smiles: smiles, mode: currentMode(), text: text });
+    if (!result.ok) {
+      $('results').innerHTML = '<p class="error">' + esc(result.error) + '</p>';
+      return;
+    }
+    renderResults(result, 'Найдено по структуре: ' + result.total + (result.queryFormulaPretty ? ' · формула ' + result.queryFormulaPretty : ''));
+  }
+  function renderResults(result, lead) {
+    var reagents = result.reagents || [];
+    if (!reagents.length) {
+      $('results').innerHTML = '<div class="card"><h2>Ничего не нашлось</h2><p class="hint">Проверьте название, CAS, формулу или нарисуйте фрагмент молекулы.</p></div>';
+      return;
+    }
+    var html = '';
+    if (lead) html += '<p class="hint">' + esc(lead) + '</p>';
+    if (result.truncated) html += '<p class="hint">Показаны первые ' + reagents.length + ' из ' + result.total + '. Уточните запрос.</p>';
+    reagents.forEach(function (reagent) { html += reagentCard(reagent); });
+    $('results').innerHTML = html;
+  }
+  function reagentCard(reagent) {
+    var bottles = (reagent.containers || []).map(function (container) {
+      return '<div class="bottle">' +
+        '<div><strong>' + esc(container.label || 'без этикетки') + '</strong>' +
+        '<div class="place">' + esc(container.location || 'место не указано') + '</div>' +
+        '<div>' + esc(container.amountLabel) +
+          (container.initialLabel ? ' <span class="quiet">из ' + esc(container.initialLabel) + '</span>' : '') +
+          (container.status === 'unknown' ? '' : ' <span class="badge ' + (container.status === 'empty' ? 'off' : 'ok') + '">' + esc(container.statusLabel) + '</span>') +
+          '</div>' +
+        (container.notes ? '<div class="quiet">' + esc(container.notes) + '</div>' : '') +
+        '</div>' +
+        (container.status === 'active'
+          ? '<button type="button" class="primary" data-act="take" data-reagent="' + esc(reagent.id) + '" data-container="' + esc(container.id) + '">Взять</button>'
+          : (container.status === 'unknown' && boot.canAdd
+            ? '<button type="button" class="ghost" data-act="set-amount" data-reagent="' + esc(reagent.id) + '" data-container="' + esc(container.id) + '">Количество</button>'
+            : '')) +
+      '</div>';
+    }).join('');
+    if (!bottles) bottles = '<p class="hint">Нет тары в наличии.</p>';
+    return '<article class="card">' +
+      '<h2>' + esc(reagent.name) + (reagent.hasStructure ? '' : ' <span class="badge off">нет структуры</span>') + '</h2>' +
+      '<p class="meta">' +
+        (reagent.cas ? 'CAS ' + esc(reagent.cas) : 'без CAS') +
+        (reagent.formulaPretty ? ' · ' + esc(reagent.formulaPretty) : '') +
+      '</p>' +
+      '<p class="stock">Остаток: ' + esc(reagent.totalsText || '0') + '</p>' +
+      (reagent.synonyms ? '<p class="syn">' + esc(reagent.synonyms) + '</p>' : '') +
+      (reagent.notes ? '<p class="quiet">' + esc(reagent.notes) + '</p>' : '') +
+      bottles +
+      '<div class="actions"><button type="button" class="ghost" data-act="detail" data-id="' + esc(reagent.id) + '">Журнал и остатки</button>' +
+        (boot.canAdd ? '<button type="button" class="ghost" data-act="edit-structure" data-id="' + esc(reagent.id) + '">Структура</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  async function openDetail(id) {
+    var result = await call({ action: 'reagent', id: id });
+    if (!result.ok) { toast(result.error); return; }
+    var reagent = result.reagent;
+    var moves = (reagent.movements || []).map(function (row) {
+      return '<tr><td>' + esc(formatTs(row.ts)) + '</td><td>' + esc(row.userEmail) + '</td><td>' + esc(row.containerLabel) + '</td><td>' + esc(row.actionLabel) + '</td><td>' + esc(row.amountLabel) + '</td><td>' + esc(row.remainingLabel) + '</td><td>' + esc(row.note) + '</td></tr>';
+    }).join('');
+    var removed = (reagent.removedContainers || []).map(function (container) {
+      return '<li>' + esc(container.label) + ' · ' + esc(container.location) + ' · ' + esc(container.statusLabel) + '</li>';
+    }).join('');
+    $('modal').innerHTML = '<div class="modal"><div class="sheet">' +
+      '<h2>' + esc(reagent.name) + '</h2>' +
+      '<p class="stock">Сейчас в наличии: ' + esc(reagent.totalsText) + '</p>' +
+      (reagent.smiles ? '<p class="quiet">SMILES: ' + esc(reagent.smiles) + '</p>' : '') +
+      '<h3>Журнал</h3>' +
+      (moves ? '<div class="table-wrap"><table><thead><tr><th>Когда</th><th>Кто</th><th>Тара</th><th>Что</th><th>Сколько</th><th>Осталось</th><th>Заметка</th></tr></thead><tbody>' + moves + '</tbody></table></div>' : '<p class="hint">Движений пока нет.</p>') +
+      (removed ? '<h3>Списанная тара</h3><ul>' + removed + '</ul>' : '') +
+      '<div class="actions"><button type="button" class="ghost" data-act="close">Закрыть</button></div>' +
+    '</div></div>';
+  }
+
+  async function openTake(reagentId, containerId) {
+    var result = await call({ action: 'reagent', id: reagentId });
+    if (!result.ok) { toast(result.error); return; }
+    var reagent = result.reagent;
+    var rows = (reagent.containers || []).filter(function (container) { return container.status === 'active'; });
+    if (!rows.length) { toast('Брать нечего: тара пуста или списана'); return; }
+    var html = rows.map(function (container) {
+      var checked = container.id === containerId ? ' checked' : '';
+      return '<div class="take-row" data-take-row>' +
+        '<label><input type="checkbox" value="' + esc(container.id) + '"' + checked + '> <strong>' + esc(container.label || 'без этикетки') + '</strong> · ' + esc(container.location) + ' · ' + esc(container.amountLabel) + '</label>' +
+        '<div class="row">' +
+          '<select data-mode><option value="partial">Часть количества</option><option value="all">Весь контейнер</option></select>' +
+          '<input data-amount inputmode="decimal" placeholder="сколько">' +
+          '<select data-unit>' + unitOptions(container.unit) + '</select>' +
+        '</div></div>';
+    }).join('');
+    $('modal').innerHTML = '<div class="modal"><div class="sheet">' +
+      '<h2>Взять: ' + esc(reagent.name) + '</h2>' +
+      '<p class="hint">Можно отметить несколько контейнеров. «Весь контейнер» списывает банку целиком. Часть уменьшает остаток. Если берёте граммы жидкости, у реактива должна быть плотность.</p>' +
+      html +
+      '<label class="field" for="take-note">Заметка</label>' +
+      '<input id="take-note" placeholder="практикум, группа">' +
+      '<div class="actions">' +
+        '<button type="button" class="primary" data-act="confirm-take" data-reagent="' + esc(reagent.id) + '">Записать</button>' +
+        '<button type="button" class="ghost" data-act="close">Отмена</button>' +
+      '</div></div></div>';
+  }
+
+  async function confirmTake(reagentId) {
+    var items = [];
+    var rows = $('modal').querySelectorAll('[data-take-row]');
+    for (var i = 0; i < rows.length; i++) {
+      var box = rows[i].querySelector('input[type="checkbox"]');
+      if (!box.checked) continue;
+      items.push({
+        containerId: box.value,
+        mode: rows[i].querySelector('[data-mode]').value,
+        amount: rows[i].querySelector('[data-amount]').value,
+        unit: rows[i].querySelector('[data-unit]').value
+      });
+    }
+    if (!items.length) { toast('Отметьте хотя бы один контейнер'); return; }
+    var result = await call({
+      action: 'take',
+      reagentId: reagentId,
+      note: $('take-note').value,
+      items: items
+    });
+    if (!result.ok) { toast(result.error); return; }
+    $('modal').innerHTML = '';
+    toast('Остаток обновлён');
+    if (state.last && state.last.type === 'structure') await structureSearch();
+    else await textSearch(state.last ? state.last.query : '');
+  }
+
+  function showTab(tab) {
+    state.tab = tab;
+    $('view-search').hidden = tab !== 'search';
+    $('view-admin').hidden = tab !== 'admin';
+    var buttons = document.querySelectorAll('.nav-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle('active', buttons[i].getAttribute('data-tab') === tab);
+    }
+    if (tab === 'admin') renderAdmin();
+  }
+
+  async function renderAdmin() {
+    var root = $('view-admin');
+    root.innerHTML = '<div class="panel"><div class="tabs">' +
+      tabBtn('reagents', 'Реактивы') + tabBtn('users', 'Люди') + tabBtn('access', 'Входы') +
+      tabBtn('searchlog', 'Поиск') + tabBtn('io', 'Импорт') +
+      '</div><div id="admin-body"><p class="hint">Загружаем…</p></div></div>';
+    await fillAdmin();
+  }
+  function tabBtn(id, title) {
+    return '<button type="button" class="' + (state.adminSection === id ? 'primary' : 'ghost') + '" data-act="admin-tab" data-section="' + id + '">' + title + '</button>';
+  }
+  async function fillAdmin() {
+    var body = $('admin-body');
+    if (!body) return;
+    if (state.adminSection === 'reagents') {
+      var list = await call({ action: 'adminReagents', includeHidden: state.includeHidden, missingStructure: state.missingAdmin });
+      if (!list.ok) { body.innerHTML = '<p class="error">' + esc(list.error) + '</p>'; return; }
+      if (state.editing) {
+        body.innerHTML = reagentForm(state.editing);
+        return;
+      }
+      var cards = (list.reagents || []).map(function (reagent) {
+        return '<article class="card"><h2>' + esc(reagent.name) + (reagent.active ? '' : ' <span class="badge off">скрыт</span>') + '</h2>' +
+          '<p class="meta">' + esc(reagent.cas || '') + ' ' + esc(reagent.formulaPretty || '') + '</p>' +
+          '<p class="stock">' + esc(reagent.totalsText) + '</p>' +
+          '<button type="button" class="ghost" data-act="edit-reagent" data-id="' + esc(reagent.id) + '">Изменить</button></article>';
+      }).join('');
+      body.innerHTML = '<div class="actions"><button type="button" class="primary" data-act="new-reagent">Добавить реактив</button></div>' +
+        '<label class="choice"><input type="checkbox" id="show-hidden"' + (state.includeHidden ? ' checked' : '') + '> Показывать скрытые</label>' +
+        '<label class="choice"><input type="checkbox" id="only-missing-admin"' + (state.missingAdmin ? ' checked' : '') + '> Только без структуры</label>' +
+        '<label class="field">Кто может добавлять вещества и править структуры</label>' +
+        '<select id="add-mode"><option value="admin"' + ((boot.addReagents || 'admin') !== 'all' ? ' selected' : '') + '>только администратор</option>' +
+        '<option value="all"' + (boot.addReagents === 'all' ? ' selected' : '') + '>все, у кого есть доступ</option></select>' +
+        '<div class="actions"><button type="button" class="ghost" data-act="save-setting">Сохранить правило</button></div>' +
+        (cards || '<p class="hint">Список пуст.</p>');
+      return;
+    }
+    if (state.adminSection === 'users') {
+      var users = await call({ action: 'listUsers' });
+      if (!users.ok) { body.innerHTML = '<p class="error">' + esc(users.error) + '</p>'; return; }
+      var userRows = (users.users || []).map(function (user) {
+        return '<tr><td>' + esc(user.email) + '</td><td>' + esc(user.name) + '</td><td>' + (user.role === 'admin' ? 'админ' : 'пользователь') + '</td><td>' + (user.active ? 'да' : 'нет') + '</td>' +
+          '<td><button type="button" class="ghost" data-act="edit-user" data-email="' + esc(user.email) + '" data-name="' + esc(user.name) + '" data-role="' + esc(user.role) + '" data-active="' + (user.active ? '1' : '0') + '">Править</button></td></tr>';
+      }).join('');
+      body.innerHTML = '<h2>Кто может войти</h2>' +
+        '<label class="field">Почта Google</label><input id="user-email">' +
+        '<label class="field">Имя</label><input id="user-name">' +
+        '<label class="field">Роль</label><select id="user-role"><option value="user">пользователь</option><option value="admin">администратор</option></select>' +
+        '<label class="choice"><input type="checkbox" id="user-active" checked> Доступ включён</label>' +
+        '<div class="actions"><button type="button" class="primary" data-act="save-user">Сохранить человека</button></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Почта</th><th>Имя</th><th>Роль</th><th>Доступ</th><th></th></tr></thead><tbody>' + userRows + '</tbody></table></div>';
+      return;
+    }
+    if (state.adminSection === 'access' || state.adminSection === 'searchlog') {
+      var logs = await call({ action: state.adminSection === 'access' ? 'listAccessLog' : 'listSearchLog' });
+      if (!logs.ok) { body.innerHTML = '<p class="error">' + esc(logs.error) + '</p>'; return; }
+      var head = state.adminSection === 'access'
+        ? '<tr><th>Когда</th><th>Кто</th><th>Событие</th><th>Подробности</th></tr>'
+        : '<tr><th>Когда</th><th>Кто</th><th>Тип</th><th>Запрос</th><th>SMILES</th><th>Режим</th><th>Найдено</th></tr>';
+      var rows = (logs.rows || []).map(function (row) {
+        if (state.adminSection === 'access') {
+          return '<tr><td>' + esc(formatTs(row.ts)) + '</td><td>' + esc(row.userEmail) + '</td><td>' + esc(row.event) + '</td><td>' + esc(row.detail) + '</td></tr>';
+        }
+        return '<tr><td>' + esc(formatTs(row.ts)) + '</td><td>' + esc(row.userEmail) + '</td><td>' + esc(row.queryType) + '</td><td>' + esc(row.queryText) + '</td><td>' + esc(row.smiles) + '</td><td>' + esc(row.mode) + '</td><td>' + esc(row.resultCount) + '</td></tr>';
+      }).join('');
+      body.innerHTML = '<div class="table-wrap"><table><thead>' + head + '</thead><tbody>' + (rows || '<tr><td>Пока пусто</td></tr>') + '</tbody></table></div>';
+      return;
+    }
+    body.innerHTML = '<h2>Импорт и экспорт</h2>' +
+      '<p class="hint">Первая строка — заголовки. Подходят запятая, точка с запятой (так сохраняет русский Excel) и табуляция. Повторный CAS или то же название дополняет реактив, та же этикетка обновляет остаток.</p>' +
+      '<div class="actions">' +
+        '<button type="button" class="ghost" data-act="template">Скачать шаблон CSV</button>' +
+        '<button type="button" class="ghost" data-act="export">Скачать все данные</button>' +
+      '</div>' +
+      '<label class="field" for="csv-file">Файл CSV</label>' +
+      '<input id="csv-file" type="file" accept=".csv,text/csv,text/plain">' +
+      '<div class="actions"><button type="button" class="primary" data-act="import">Импортировать</button></div>' +
+      '<div id="import-report"></div>';
+  }
+
+  function reagentForm(reagent) {
+    var containers = (reagent.containers || []).concat(reagent.removedContainers || []).map(function (container) {
+      return '<div class="bottle"><div><strong>' + esc(container.label) + '</strong><div class="place">' + esc(container.location) + '</div><div>' + esc(container.amountLabel) + ' · ' + esc(container.statusLabel) + '</div></div>' +
+        '<button type="button" class="ghost" data-act="remove-container" data-id="' + esc(container.id) + '">Списать</button></div>';
+    }).join('');
+    return '<button type="button" class="ghost" data-act="back-reagents">Назад к списку</button>' +
+      '<h2>' + (reagent.id ? 'Реактив' : 'Новый реактив') + '</h2>' +
+      '<input type="hidden" id="edit-id" value="' + esc(reagent.id || '') + '">' +
+      field('edit-name', 'Название', reagent.name) +
+      field('edit-synonyms', 'Синонимы через точку с запятой', reagent.synonyms) +
+      field('edit-cas', 'CAS', reagent.cas) +
+      field('edit-formula', 'Формула, можно пустой', reagent.formula) +
+      field('edit-smiles', 'SMILES', reagent.smiles) +
+      field('edit-density', 'Плотность, г/мл', reagent.density) +
+      '<label class="field">Заметка</label><textarea id="edit-notes">' + esc(reagent.notes || '') + '</textarea>' +
+      '<div class="actions"><button type="button" class="primary" data-act="save-reagent">Сохранить реактив</button>' +
+      (reagent.id ? '<button type="button" class="danger" data-act="archive-reagent" data-id="' + esc(reagent.id) + '">Скрыть из поиска</button>' : '') +
+      (reagent.id && reagent.active === false ? '<button type="button" class="ghost" data-act="restore-reagent" data-id="' + esc(reagent.id) + '">Вернуть в поиск</button>' : '') +
+      '</div>' +
+      (reagent.id ? '<h3>Тара</h3>' + containers + containerForm(reagent.id) : '<p class="hint">Тару можно добавить после сохранения реактива.</p>');
+  }
+  function field(id, label, value) {
+    return '<div><label class="field" for="' + id + '">' + esc(label) + '</label><input id="' + id + '" value="' + esc(value == null ? '' : value) + '"></div>';
+  }
+  function containerForm(reagentId) {
+    return '<h3>Новая тара</h3>' +
+      '<input type="hidden" id="new-reagent" value="' + esc(reagentId) + '">' +
+      '<div class="row">' + field('c-label', 'Этикетка', '') + field('c-room', 'Комната', '') + '</div>' +
+      '<div class="row">' + field('c-cabinet', 'Шкаф', '') + field('c-shelf', 'Полка', '') + '</div>' +
+      '<div class="row"><label class="field">Форма</label></div>' +
+      '<select id="c-form"><option value="solid">твёрдое</option><option value="liquid">жидкость</option></select>' +
+      '<div class="row">' + field('c-amount', 'Остаток', '') + '<div><label class="field">Единица</label><select id="c-unit">' + unitOptions('g') + '</select></div></div>' +
+      field('c-initial', 'Было сначала, если отличается', '') +
+      field('c-notes', 'Заметка по банке', '') +
+      '<div class="actions"><button type="button" class="primary" data-act="save-container">Добавить тару</button></div>';
+  }
+
+  async function onClick(event) {
+    var button = event.target.closest('[data-act], [data-tab], #do-search, #show-all, #do-structure, #from-editor');
+    if (!button || !$('app').contains(button)) return;
+    if (button.hasAttribute('data-tab')) return showTab(button.getAttribute('data-tab'));
+    if (button.id === 'show-hidden') {
+      state.includeHidden = button.checked;
+      state.editing = null;
+      fillAdmin();
+      return;
+    }
+    var act = button.getAttribute('data-act') || button.id;
+    if (act === 'do-search') return textSearch($('q').value);
+    if (act === 'show-all') {
+      $('q').value = '';
+      return textSearch('');
+    }
+    if (act === 'from-editor') {
+      var drawn = editorSmiles();
+      if (!drawn) { toast('В редакторе пока пусто'); return; }
+      $('smiles').value = drawn;
+      return;
+    }
+    if (act === 'do-structure') return structureSearch();
+    if (act === 'detail') return openDetail(button.getAttribute('data-id'));
+    if (act === 'edit-structure') return openStructure(button.getAttribute('data-id'));
+    if (act === 'add-reagent') return openAdd();
+    if (act === 'set-amount') return openAmount(button.getAttribute('data-reagent'), button.getAttribute('data-container'));
+    if (act === 'save-structure') return saveStructure(button.getAttribute('data-id'));
+    if (act === 'resolve-name') return resolveIntoForm('name');
+    if (act === 'resolve-draw') return resolveIntoForm('draw');
+    if (act === 'create-reagent') return createReagent();
+    if (act === 'save-amount') return saveAmount(button.getAttribute('data-reagent'), button.getAttribute('data-container'));
+    if (act === 'save-setting') return saveSetting();
+    if (act === 'take') return openTake(button.getAttribute('data-reagent'), button.getAttribute('data-container'));
+    if (act === 'confirm-take') return confirmTake(button.getAttribute('data-reagent'));
+    if (act === 'close') { $('modal').innerHTML = ''; return; }
+    if (button.getAttribute('data-tab')) return showTab(button.getAttribute('data-tab'));
+    if (act === 'admin-tab') {
+      state.adminSection = button.getAttribute('data-section');
+      state.editing = null;
+      return renderAdmin();
+    }
+    if (act === 'new-reagent') {
+      state.editing = { name: '', synonyms: '', cas: '', formula: '', smiles: '', density: '', notes: '', active: true, containers: [] };
+      return fillAdmin();
+    }
+    if (act === 'back-reagents') { state.editing = null; return fillAdmin(); }
+    if (act === 'edit-reagent') return editReagent(button.getAttribute('data-id'));
+    if (act === 'save-reagent') return saveReagent();
+    if (act === 'save-container') return saveContainer();
+    if (act === 'archive-reagent') return archiveReagent(button.getAttribute('data-id'), true);
+    if (act === 'restore-reagent') return archiveReagent(button.getAttribute('data-id'), false);
+    if (act === 'remove-container') return removeContainer(button.getAttribute('data-id'));
+    if (act === 'save-user') return saveUser();
+    if (act === 'edit-user') return fillUser(button);
+    if (act === 'template') return downloadCsv('templateCsv');
+    if (act === 'export') return downloadCsv('exportCsv');
+    if (act === 'import') return importCsv();
+  }
+
+  function openEditorShell(title, body) {
+    $('modal').innerHTML = '<div class="modal"><div class="sheet"><h2>' + esc(title) + '</h2>' + body + '</div></div>';
+    setTimeout(function () {
+      if (window._jsme && $('struct-smiles') && $('struct-smiles').value && window._jsme.readGeneric) {
+        try { window._jsme.readGeneric($('struct-smiles').value); } catch (err) {}
+      }
+    }, 400);
+  }
+
+  async function openStructure(id) {
+    var result = await call({ action: 'reagent', id: id });
+    if (!result.ok) { toast(result.error); return; }
+    var reagent = result.reagent;
+    openEditorShell('Структура: ' + reagent.name,
+      '<p class="hint">Исправьте рисунок или SMILES и сохраните. Формула пересчитается.</p>' +
+      '<div id="jsme-edit"></div>' +
+      '<label class="field" for="struct-smiles">SMILES</label><input id="struct-smiles" value="' + esc(reagent.smiles || '') + '">' +
+      '<div class="actions">' +
+        '<button type="button" class="ghost" id="struct-from-editor">Взять из редактора</button>' +
+        '<button type="button" class="primary" data-act="save-structure" data-id="' + esc(reagent.id) + '">Сохранить структуру</button>' +
+        '<button type="button" class="ghost" data-act="close">Закрыть</button>' +
+      '</div>');
+    mountInlineEditor('jsme-edit');
+    var grab = $('struct-from-editor');
+    if (grab) grab.addEventListener('click', function () {
+      var drawn = inlineSmiles();
+      if (drawn) $('struct-smiles').value = drawn;
+    });
+  }
+
+  function mountInlineEditor(hostId) {
+    window.__inlineHost = hostId;
+    if (window._jsmeEdit) {
+      try { window._jsmeEdit.reset(); } catch (err) {}
+    }
+    if (typeof JSApplet === 'undefined') {
+      window.jsmeOnLoad = function () { createInline(); };
+      if (!window.__jsmeBooted) {
+        window.__jsmeBooted = true;
+        var script = document.createElement('script');
+        script.src = 'https://jsme-editor.github.io/dist/jsme/jsme.nocache.js';
+        script.onerror = function () {};
+        document.head.appendChild(script);
+      }
+      return;
+    }
+    createInline();
+  }
+
+  function createInline() {
+    var host = $(window.__inlineHost || 'jsme-edit');
+    if (!host || typeof JSApplet === 'undefined') return;
+    host.innerHTML = '';
+    var box = document.createElement('div');
+    box.id = 'jsme-edit-box';
+    host.appendChild(box);
+    try {
+      window._jsmeEdit = new JSApplet.JSME('jsme-edit-box', '100%', '280px', { options: 'canonize,nostereo,noautoez,removehs' });
+      var current = $('struct-smiles');
+      if (current && current.value && window._jsmeEdit.readGeneric) window._jsmeEdit.readGeneric(current.value);
+    } catch (err) {}
+  }
+
+  function inlineSmiles() {
+    if (window._jsmeEdit) {
+      try {
+        var drawn = window._jsmeEdit.smiles();
+        if (drawn) return String(drawn).trim();
+      } catch (err) {}
+    }
+    return '';
+  }
+
+  async function saveStructure(id) {
+    var drawn = inlineSmiles();
+    var smiles = drawn || ($('struct-smiles') ? $('struct-smiles').value.trim() : '');
+    var detail = await call({ action: 'reagent', id: id });
+    if (!detail.ok) { toast(detail.error); return; }
+    var reagent = detail.reagent;
+    var formula = reagent.formula;
+    if (window.InventoryLogic && smiles) {
+      var prepared = InventoryLogic.prepareMolecule(smiles);
+      if (prepared.ok) formula = prepared.formula;
+      else { toast(prepared.error); return; }
+    }
+    var result = await call({
+      action: 'saveReagent',
+      reagent: {
+        id: reagent.id,
+        name: reagent.name,
+        synonyms: reagent.synonyms,
+        cas: reagent.cas,
+        formula: formula,
+        smiles: smiles,
+        density: reagent.density,
+        notes: reagent.notes,
+        category: reagent.category,
+        sourceFile: reagent.sourceFile,
+        catalogNo: reagent.catalogNo,
+        structureSource: 'manual',
+        structureConfidence: smiles ? 'high' : ''
+      }
+    });
+    if (!result.ok) { toast(result.error); return; }
+    $('modal').innerHTML = '';
+    toast('Структура сохранена');
+    if (state.tab === 'admin') fillAdmin();
+    else if (state.last && state.last.type === 'structure') structureSearch();
+    else textSearch(state.last ? state.last.query : '');
+  }
+
+  function openAdd() {
+    openEditorShell('Новое вещество',
+      '<p class="hint">Введите название — попробуем найти структуру в PubChem — или нарисуйте молекулу и запросите имя. Потом всё можно поправить.</p>' +
+      '<label class="field" for="new-name">Название</label><input id="new-name" placeholder="ацетон или acetone">' +
+      '<div class="actions"><button type="button" class="ghost" data-act="resolve-name">Найти структуру по названию</button></div>' +
+      '<div id="jsme-edit"></div>' +
+      '<label class="field" for="struct-smiles">SMILES</label><input id="struct-smiles">' +
+      '<div class="actions"><button type="button" class="ghost" data-act="resolve-draw">Узнать название по рисунку</button></div>' +
+      '<div class="row"><div><label class="field" for="new-cas">CAS</label><input id="new-cas"></div>' +
+      '<div><label class="field" for="new-formula">Формула</label><input id="new-formula"></div></div>' +
+      '<label class="field" for="new-category">Категория</label><input id="new-category">' +
+      '<label class="field" for="new-shelf">Полка</label><input id="new-shelf" placeholder="Полка 1">' +
+      '<label class="field" for="new-position">Место: №, ящик, коробка</label><input id="new-position">' +
+      '<p id="resolve-note" class="hint"></p>' +
+      '<div class="actions"><button type="button" class="primary" data-act="create-reagent">Сохранить</button>' +
+      '<button type="button" class="ghost" data-act="close">Отмена</button></div>');
+    mountInlineEditor('jsme-edit');
+  }
+
+  async function resolveIntoForm(mode) {
+    var note = $('resolve-note');
+    if (mode === 'draw') {
+      var drawn = inlineSmiles() || ($('struct-smiles') && $('struct-smiles').value.trim());
+      if ($('struct-smiles') && drawn) $('struct-smiles').value = drawn;
+      if (!drawn) { toast('Нарисуйте структуру или вставьте SMILES'); return; }
+      var bySmiles = await call({ action: 'resolveSmiles', smiles: drawn });
+      if (!bySmiles.ok) { toast(bySmiles.error); return; }
+      if (bySmiles.name && $('new-name') && !$('new-name').value.trim()) $('new-name').value = bySmiles.name;
+      if (bySmiles.formula && $('new-formula')) $('new-formula').value = bySmiles.formula;
+      if (bySmiles.cas && $('new-cas')) $('new-cas').value = bySmiles.cas;
+      if (bySmiles.smiles && $('struct-smiles')) $('struct-smiles').value = bySmiles.smiles;
+      if (note) note.textContent = bySmiles.note || ('Источник: ' + (bySmiles.source || ''));
+      return;
+    }
+    var name = $('new-name') ? $('new-name').value.trim() : '';
+    if (!name) { toast('Введите название'); return; }
+    var byName = await call({ action: 'resolveName', name: name });
+    if (!byName.ok) { toast(byName.error); return; }
+    if ($('struct-smiles')) $('struct-smiles').value = byName.smiles || '';
+    if ($('new-formula')) $('new-formula').value = byName.formula || '';
+    if ($('new-cas')) $('new-cas').value = byName.cas || '';
+    if (byName.smiles && window._jsmeEdit && window._jsmeEdit.readGeneric) {
+      try { window._jsmeEdit.readGeneric(byName.smiles); } catch (err) {}
+    }
+    if (note) note.textContent = 'PubChem: ' + (byName.iupac || byName.name || '');
+  }
+
+  async function createReagent() {
+    var drawn = inlineSmiles();
+    var smiles = drawn || ($('struct-smiles') ? $('struct-smiles').value.trim() : '');
+    var formula = $('new-formula') ? $('new-formula').value.trim() : '';
+    if (window.InventoryLogic && smiles) {
+      var prepared = InventoryLogic.prepareMolecule(smiles);
+      if (prepared.ok) formula = prepared.formula;
+    }
+    var saved = await call({
+      action: 'saveReagent',
+      reagent: {
+        name: $('new-name').value,
+        cas: $('new-cas').value,
+        formula: formula,
+        smiles: smiles,
+        category: $('new-category').value,
+        structureSource: smiles ? 'manual' : '',
+        structureConfidence: smiles ? 'high' : '',
+        notes: ''
+      }
+    });
+    if (!saved.ok) { toast(saved.error); return; }
+    var shelf = $('new-shelf').value.trim();
+    var position = $('new-position').value.trim();
+    var createdName = saved.reagent.name;
+    if (shelf || position) {
+      await call({
+        action: 'saveContainer',
+        container: {
+          reagentId: saved.reagent.id,
+          label: position || shelf,
+          shelf: shelf,
+          position: position,
+          unknownAmount: true
+        }
+      });
+    }
+    $('modal').innerHTML = '';
+    toast('Вещество добавлено');
+    $('q').value = createdName;
+    textSearch(createdName);
+  }
+
+  async function openAmount(reagentId, containerId) {
+    var result = await call({ action: 'reagent', id: reagentId });
+    if (!result.ok) { toast(result.error); return; }
+    var container = null;
+    var list = result.reagent.containers || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === containerId) container = list[i];
+    if (!container) { toast('Контейнер не найден'); return; }
+    $('modal').innerHTML = '<div class="modal"><div class="sheet"><h2>Сколько в «' + esc(container.label) + '»</h2>' +
+      '<p class="hint">' + esc(container.location) + '</p>' +
+      '<label class="field" for="set-amount-value">Количество</label><input id="set-amount-value" inputmode="decimal">' +
+      '<label class="field" for="set-amount-unit">Единица</label><select id="set-amount-unit">' + unitOptions('g') + '</select>' +
+      '<div class="actions"><button type="button" class="primary" data-act="save-amount" data-reagent="' + esc(reagentId) + '" data-container="' + esc(containerId) + '">Записать</button>' +
+      '<button type="button" class="ghost" data-act="close">Отмена</button></div></div></div>';
+  }
+
+  async function saveAmount(reagentId, containerId) {
+    var result = await call({ action: 'reagent', id: reagentId });
+    if (!result.ok) { toast(result.error); return; }
+    var container = null;
+    var list = result.reagent.containers || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === containerId) container = list[i];
+    var saved = await call({
+      action: 'saveContainer',
+      container: {
+        id: containerId,
+        reagentId: reagentId,
+        label: container ? container.label : '',
+        room: container ? container.room : '',
+        cabinet: container ? container.cabinet : '',
+        shelf: container ? container.shelf : '',
+        position: container ? container.position : '',
+        form: container ? container.form : '',
+        notes: container ? container.notes : '',
+        amount: $('set-amount-value').value,
+        unit: $('set-amount-unit').value
+      }
+    });
+    if (!saved.ok) { toast(saved.error); return; }
+    $('modal').innerHTML = '';
+    toast('Количество записано');
+    textSearch($('q').value);
+  }
+
+  async function saveSetting() {
+    var value = $('add-mode').value;
+    var result = await call({ action: 'setSetting', key: 'add_reagents', value: value });
+    if (!result.ok) { toast(result.error); return; }
+    boot.addReagents = result.value;
+    boot.canAdd = boot.role === 'admin' || result.value === 'all';
+    toast(result.value === 'all' ? 'Добавлять могут все допущенные' : 'Добавлять может только администратор');
+  }
+
+  async function editReagent(id) {
+    var result = await call({ action: 'reagent', id: id });
+    if (!result.ok) { toast(result.error); return; }
+    state.editing = result.reagent;
+    fillAdmin();
+  }
+  function readReagent() {
+    return {
+      id: $('edit-id').value,
+      name: $('edit-name').value,
+      synonyms: $('edit-synonyms').value,
+      cas: $('edit-cas').value,
+      formula: $('edit-formula').value,
+      smiles: $('edit-smiles').value,
+      density: $('edit-density').value,
+      notes: $('edit-notes').value
+    };
+  }
+  async function saveReagent() {
+    var result = await call({ action: 'saveReagent', reagent: readReagent() });
+    if (!result.ok) { toast(result.error); return; }
+    toast('Реактив сохранён');
+    state.editing = result.reagent;
+    fillAdmin();
+  }
+  async function saveContainer() {
+    var result = await call({
+      action: 'saveContainer',
+      container: {
+        reagentId: $('new-reagent').value,
+        label: $('c-label').value,
+        room: $('c-room').value,
+        cabinet: $('c-cabinet').value,
+        shelf: $('c-shelf').value,
+        form: $('c-form').value,
+        amount: $('c-amount').value,
+        unit: $('c-unit').value,
+        initialAmount: $('c-initial').value,
+        notes: $('c-notes').value
+      }
+    });
+    if (!result.ok) { toast(result.error); return; }
+    toast('Тара добавлена');
+    state.editing = result.reagent;
+    fillAdmin();
+  }
+  async function archiveReagent(id, hide) {
+    var result = await call({ action: hide ? 'archiveReagent' : 'restoreReagent', id: id });
+    if (!result.ok) { toast(result.error); return; }
+    toast(hide ? 'Скрыт из поиска' : 'Снова в поиске');
+    state.editing = result.reagent || state.editing;
+    if (hide) state.editing = null;
+    fillAdmin();
+  }
+  async function removeContainer(id) {
+    var result = await call({ action: 'removeContainer', id: id });
+    if (!result.ok) { toast(result.error); return; }
+    toast('Тара списана');
+    state.editing = result.reagent;
+    fillAdmin();
+  }
+  function fillUser(button) {
+    $('user-email').value = button.getAttribute('data-email') || '';
+    $('user-name').value = button.getAttribute('data-name') || '';
+    $('user-role').value = button.getAttribute('data-role') || 'user';
+    $('user-active').checked = button.getAttribute('data-active') === '1';
+  }
+  async function saveUser() {
+    var result = await call({
+      action: 'saveUser',
+      user: {
+        email: $('user-email').value,
+        name: $('user-name').value,
+        role: $('user-role').value,
+        active: $('user-active').checked
+      }
+    });
+    if (!result.ok) { toast(result.error); return; }
+    toast('Список доступа обновлён');
+    fillAdmin();
+  }
+  async function downloadCsv(action) {
+    var result = await call({ action: action });
+    if (!result.ok) { toast(result.error); return; }
+    var blob = new Blob([result.csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = result.filename || 'reagenty.csv';
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+  async function importCsv() {
+    var input = $('csv-file');
+    if (!input.files || !input.files[0]) { toast('Выберите файл'); return; }
+    var text = await readFile(input.files[0]);
+    var result = await call({ action: 'importCsv', csv: text });
+    var report = $('import-report');
+    if (!report) return;
+    var lines = 'Реактивов добавлено: ' + (result.createdReagents || 0) +
+      ', тары добавлено: ' + (result.createdContainers || 0) +
+      ', тары обновлено: ' + (result.updatedContainers || 0);
+    var errors = (result.errors || []).slice(0, 12).map(function (item) {
+      return '<li>Строка ' + esc(item.row) + ': ' + esc(item.error) + '</li>';
+    }).join('');
+    report.innerHTML = '<p>' + esc(lines) + '</p>' + (errors ? '<ul>' + errors + '</ul>' : '') +
+      (result.error ? '<p class="error">' + esc(result.error) + '</p>' : '<p class="hint">Готово.</p>');
+    if (result.ok) toast('Импорт выполнен');
+  }
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || '')); };
+      reader.onerror = function () { reject(new Error('Файл не прочитан')); };
+      reader.readAsText(file, 'UTF-8');
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') $('modal').innerHTML = '';
+  });
+  mount();
+})();
+</script>

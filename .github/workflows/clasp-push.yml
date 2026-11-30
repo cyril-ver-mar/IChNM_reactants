@@ -1,0 +1,28 @@
+name: Push Apps Script
+
+on:
+  workflow_dispatch:
+
+jobs:
+  clasp-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Установить clasp
+        run: npm install -g @google/clasp
+      - name: Подготовить доступ
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$SCRIPT_ID" ]; then
+            echo "Нужны секреты CLASPRC_JSON и SCRIPT_ID. Как их получить — в README."
+            exit 1
+          fi
+          printf '%s\n' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          printf '{\n  "scriptId": "%s",\n  "rootDir": "apps-script"\n}\n' "$SCRIPT_ID" > .clasp.json
+      - name: Отправить код в Apps Script
+        run: clasp push --force
