@@ -314,7 +314,7 @@ catalog_no,original_name,corrected_name,query,status,confidence,smiles,formula,c
 313,KOAc,KOAc,potassium acetate,resolved,high,CC(=O)[O-].[K+],C2H3KO2,127-08-2,pubchem,
 314,KSCN,KSCN,potassium thiocyanate,resolved,high,N#C[S-].[K+],CKNS,333-20-0,pubchem,
 315,Li2CO3,Li2CO3,lithium carbonate,resolved,high,O=C([O-])[O-].[Li+].[Li+],CLi2O3,554-13-2,pubchem,
-316,LiD,LiD,lithium deuteride,resolved,medium,[2H-].[Li+],HLi,13587-16-1,pubchem,
+316,LiD,LiD,lithium deuteride,unresolved,low,,,13587-16-1,,"PubChem записал LiD как HLi и потерял дейтерий. Структуру не сохранил, CAS оставил."
 317,MgF2,MgF2,magnesium fluoride,resolved,high,[F-].[F-].[Mg+2],F2Mg,7783-40-6,pubchem,
 318,MgSO4,MgSO4,magnesium sulfate,resolved,high,O=S(=O)([O-])[O-].[Mg+2],MgO4S,7487-88-9,pubchem,
 319,N2H4*H2SO4,N2H4*H2SO4,hydrazine sulfate,resolved,high,NN.O=S(=O)(O)O,H6N2O4S,10034-93-2,pubchem,
