@@ -82,7 +82,7 @@ async function persist(client, before, db) {
   if (client) await saveDatabase(client, before, db);
 }
 
-function catalogPayload(db, actor) {
+function catalogPayload(db, actor, keepalive) {
   const list = db.reagents
     .filter((reagent) => reagent.active !== false)
     .map((reagent) => strip(Domain.presentReagent(db, reagent)));
@@ -92,8 +92,31 @@ function catalogPayload(db, actor) {
     me: { email: actor.email, role: actor.role, name: actor.name || '' },
     canAdd: Domain.canEditCatalog(actor, db),
     addReagents: Domain.getSetting(db, 'add_reagents', 'admin'),
-    reagents: list
+    reagents: list,
+    keepalive: actor.role === 'admin' ? keepalive : null
   };
+}
+
+async function readKeepalive(client, demo) {
+  if (demo || !client) return { demo: true, missing: false, lastOkAt: null, recent: [] };
+  const { data, error } = await client
+    .from('keepalive_log')
+    .select('id, ts, source, ok')
+    .order('ts', { ascending: false })
+    .limit(20);
+  if (error) {
+    const missing = error.code === 'PGRST205' || /keepalive_log/.test(error.message || '');
+    if (missing) return { demo: false, missing: true, lastOkAt: null, recent: [] };
+    return { demo: false, missing: false, error: error.message, lastOkAt: null, recent: [] };
+  }
+  const recent = (data || []).map((row) => ({
+    id: row.id,
+    ts: row.ts,
+    source: row.source,
+    ok: row.ok !== false
+  }));
+  const last = recent.find((row) => row.ok);
+  return { demo: false, missing: false, lastOkAt: last ? last.ts : null, recent };
 }
 
 export async function GET(request) {
@@ -104,8 +127,9 @@ export async function GET(request) {
   }
   try {
     if (isDemo()) await ensureChemistry();
-    const { db } = await openDb();
+    const { db, client } = await openDb();
     const view = new URL(request.url).searchParams.get('view') || 'catalog';
+    const keepalive = actor.role === 'admin' ? await readKeepalive(client, !!actor.demo) : null;
     if (view === 'admin') {
       if (actor.role !== 'admin') return NextResponse.json({ ok: false, error: 'Это может сделать только администратор' }, { status: 403 });
       return NextResponse.json({
@@ -115,14 +139,15 @@ export async function GET(request) {
         searchLog: db.searchLog.slice().sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300),
         structureEdits: (db.structureEdits || []).slice().sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300),
         addReagents: Domain.getSetting(db, 'add_reagents', 'admin'),
-        hidden: db.reagents.filter((item) => item.active === false).map((item) => strip(Domain.presentReagent(db, item)))
+        hidden: db.reagents.filter((item) => item.active === false).map((item) => strip(Domain.presentReagent(db, item))),
+        keepalive
       });
     }
     if (view === 'reagent') {
       const detail = Domain.reagentDetail(db, new URL(request.url).searchParams.get('id'));
       return NextResponse.json(detail.ok ? { ...detail, reagent: strip(detail.reagent) } : detail, { status: detail.ok ? 200 : 404 });
     }
-    return NextResponse.json(catalogPayload(db, actor));
+    return NextResponse.json(catalogPayload(db, actor, keepalive));
   } catch (error) {
     return NextResponse.json({ ok: false, error: error.message || 'Не удалось прочитать базу' }, { status: 500 });
   }

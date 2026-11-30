@@ -25,8 +25,25 @@ img, svg { display: block; }
 .top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
 .brand { margin: 0; font-size: 1.45rem; letter-spacing: -0.03em; line-height: 1.1; }
 .brand span { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
-.who { text-align: right; font-size: 0.85rem; }
+.who { text-align: right; font-size: 0.85rem; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .who .role { color: var(--muted); }
+.ping {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.ping i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--muted); flex: 0 0 auto; }
+.ping.green i { background: var(--good); }
+.ping.yellow i { background: #c48a12; }
+.ping.red i { background: var(--danger); }
+.ping-panel.yellow { background: #fff8e8; }
+.ping-panel.red { background: #fff7f7; }
 
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; }
 .panel + .panel, .stack > * + * { margin-top: 12px; }

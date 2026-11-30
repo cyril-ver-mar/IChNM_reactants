@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formulasEqual } from '../lib/inventory.js';
+import { describeKeepalive, sourceLabel } from '../lib/keepalive.js';
 import { browserSupabase, demoMode } from '../lib/supabase-browser.js';
 
 const UNITS = [['mg', 'мг'], ['g', 'г'], ['kg', 'кг'], ['mL', 'мл'], ['L', 'л']];
@@ -100,6 +101,7 @@ export default function App() {
   const [reagents, setReagents] = useState([]);
   const [canAdd, setCanAdd] = useState(false);
   const [addReagents, setAddReagents] = useState('admin');
+  const [keepalive, setKeepalive] = useState(null);
   const [screen, setScreen] = useState('search');
   const [selectedId, setSelectedId] = useState('');
   const [detail, setDetail] = useState(null);
@@ -140,6 +142,7 @@ export default function App() {
     setReagents(data.reagents || []);
     setCanAdd(!!data.canAdd);
     setAddReagents(data.addReagents || 'admin');
+    setKeepalive(data.keepalive || null);
     setPhase('ready');
     if (!loggedVisit.current) {
       loggedVisit.current = true;
@@ -287,11 +290,15 @@ export default function App() {
       <main className="app">
         <header className="top">
           <h1 className="brand"><span>Лаборатория</span>Инвентарь реактивов</h1>
-          <div className="who">{me?.email}<div className="role">{me?.role === 'admin' ? 'администратор' : 'пользователь'}</div></div>
+          <div className="who">
+            {me?.role === 'admin' && keepalive && !keepalive.demo ? <KeepaliveBadge keepalive={keepalive} onOpen={() => setScreen('admin')} /> : null}
+            <div>{me?.email}</div>
+            <div className="role">{me?.role === 'admin' ? 'администратор' : 'пользователь'}</div>
+          </div>
         </header>
         {demo ? <p className="banner">Учебный просмотр: каталог из файла лаборатории, правки живут только в памяти этого сервера.</p> : null}
         {screen === 'admin' ? (
-          <Admin token={token} api={api} notify={notify} addReagents={addReagents} onChanged={() => loadCatalog(token)} busy={busy} setBusy={setBusy} />
+          <Admin token={token} api={api} notify={notify} addReagents={addReagents} keepalive={keepalive} onKeepalive={setKeepalive} onChanged={() => loadCatalog(token)} busy={busy} setBusy={setBusy} />
         ) : screen === 'detail' && selected ? (
           <Detail
             reagent={selected}
@@ -694,7 +701,68 @@ function JsmeBox({ smiles, onSmiles }) {
   );
 }
 
-function Admin({ token, api, notify, onChanged, busy, setBusy, addReagents }) {
+function KeepaliveBadge({ keepalive, onOpen }) {
+  const status = describeKeepalive(keepalive.lastOkAt);
+  const text = keepalive.missing
+    ? 'пинг не настроен'
+    : (status.level === 'red' ? 'база может уснуть' : 'база ' + status.ago);
+  return (
+    <button type="button" className={'ping ' + (keepalive.missing ? 'red' : status.level)} onClick={onOpen}>
+      <i />
+      {text}
+    </button>
+  );
+}
+
+function KeepalivePanel({ keepalive }) {
+  if (!keepalive) return null;
+  if (keepalive.demo) {
+    return (
+      <article className="panel">
+        <p className="kicker">Пробуждение базы</p>
+        <p className="hint">В учебном просмотре пинг не отправляется. На боевом сайте его делает GitHub каждые два дня.</p>
+      </article>
+    );
+  }
+  const status = describeKeepalive(keepalive.lastOkAt);
+  const level = keepalive.missing ? 'red' : status.level;
+  return (
+    <article className={'panel ping-panel ' + level}>
+      <p className="kicker">Пробуждение базы</p>
+      <p className={'ping ' + level}><i />{keepalive.missing ? 'Таблица пингов ещё не создана' : (status.level === 'green' ? 'База на связи' : (status.level === 'yellow' ? 'Пинг задерживается' : 'База может уснуть'))}</p>
+      {keepalive.missing ? (
+        <p>В Supabase ещё не выполнен файл <span className="mono">supabase/migrations/0002_keepalive.sql</span>.</p>
+      ) : (
+        <>
+          <p>Последний успешный пинг: {keepalive.lastOkAt ? formatTs(keepalive.lastOkAt) + ' (' + status.ago + ')' : 'ещё не было'}.</p>
+          <p className="hint">Ожидается {status.interval}. Зелёный — новее 3,5 суток, жёлтый — до 6 суток, дальше красный.</p>
+        </>
+      )}
+      {keepalive.error ? <p>{keepalive.error}</p> : null}
+      {level === 'red' ? (
+        <p>Если индикатор красный, откройте на GitHub вкладку Actions и проверьте действие «Не давать Supabase уснуть». Если проект в Supabase уже остановлен, нажмите там Restore и запустите действие ещё раз.</p>
+      ) : null}
+      {(keepalive.recent || []).length ? (
+        <div className="table-wrap">
+          <table className="reagents">
+            <thead><tr><th>Когда</th><th>Откуда</th><th>Результат</th></tr></thead>
+            <tbody>
+              {keepalive.recent.map((row) => (
+                <tr key={row.id}>
+                  <td>{formatTs(row.ts)}</td>
+                  <td>{sourceLabel(row.source)}</td>
+                  <td>{row.ok ? 'ок' : 'ошибка'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function Admin({ token, api, notify, onChanged, busy, setBusy, addReagents, keepalive, onKeepalive }) {
   const [data, setData] = useState(null);
   const [email, setEmail] = useState('');
   const [personName, setPersonName] = useState('');
@@ -705,12 +773,15 @@ function Admin({ token, api, notify, onChanged, busy, setBusy, addReagents }) {
   const [section, setSection] = useState('backup');
 
   async function reload() {
-    setData(await callApi(token, '/api/inventory?view=admin'));
+    const payload = await callApi(token, '/api/inventory?view=admin');
+    setData(payload);
+    if (payload && payload.keepalive) onKeepalive(payload.keepalive);
   }
   useEffect(() => { reload(); }, []);
 
   return (
     <section className="stack">
+      <KeepalivePanel keepalive={data?.keepalive || keepalive} />
       <div className="panel">
         <div className="row">
           <button type="button" className={section === 'backup' ? 'primary' : 'ghost'} onClick={() => setSection('backup')}>Копия базы</button>
