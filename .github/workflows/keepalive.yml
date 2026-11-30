@@ -1,0 +1,47 @@
+name: Не давать Supabase уснуть
+
+on:
+  schedule:
+    # Каждые два дня в 08:00 UTC. GitHub иногда запускает расписание с задержкой в часы.
+    - cron: '0 8 */2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Записать пинг в базу
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -u
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_ANON_KEY}" ]; then
+            echo "Нет секретов SUPABASE_URL и SUPABASE_ANON_KEY."
+            echo "GitHub → Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          source=github-actions
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            source=manual
+          fi
+          body=$(mktemp)
+          code=$(curl -sS -o "${body}" -w "%{http_code}" --max-time 30 \
+            -X POST \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json" \
+            "${SUPABASE_URL%/}/rest/v1/rpc/record_keepalive" \
+            -d "{\"p_source\":\"${source}\"}") || code=000
+          if [ -z "${code}" ] || [ "${code}" -lt 200 ] || [ "${code}" -ge 300 ]; then
+            echo "Supabase не принял пинг: HTTP ${code}."
+            echo "Если проект остановлен, в панели Supabase нажмите Restore и запустите это действие ещё раз."
+            cat "${body}" || true
+            exit 1
+          fi
+          echo "Пинг записан (${source}), HTTP ${code}."
