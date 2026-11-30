@@ -12,9 +12,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Проверить, что браузерная копия Logic.gs не разъехалась
-        run: |
-          node scripts/sync-logic.js
-          git diff --exit-code -- apps-script/LogicClient.html
-      - name: Тесты
-        run: npm test
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Сборка сайта
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: public-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: service-role-key
