@@ -1,4 +1,7 @@
 node_modules/
+.next/
+.env
+.env.local
 .clasp.json
 .clasprc.json
 data/pubchem_cache.json
