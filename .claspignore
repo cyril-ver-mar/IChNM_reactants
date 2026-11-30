@@ -1,0 +1,8 @@
+node_modules/**
+test/**
+scripts/**
+templates/**
+.git/**
+**/*.md
+package.json
+.github/**

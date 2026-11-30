@@ -1,0 +1,3 @@
+name,synonyms,cas,formula,smiles,density_g_ml,reagent_notes,container_label,room,cabinet,shelf,form,amount,unit,initial_amount,container_notes
+Этанол,этиловый спирт; спирт,64-17-5,C2H6O,CCO,0.789,Легковоспламеняется,Э-12,204,А,2,liquid,750,mL,1000,стеклянная банка
+Глицерин,глицерол,56-81-5,,OCC(O)CO,1.26,,Г-1,204,Б,2,liquid,100,mL,250,пластиковая банка

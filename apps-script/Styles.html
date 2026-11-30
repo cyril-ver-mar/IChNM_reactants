@@ -1,0 +1,183 @@
+<style>
+  :root {
+    --bg: #efe6d6;
+    --ink: #1c2430;
+    --muted: #5e6872;
+    --teal: #0e5c56;
+    --teal-deep: #0a3f3b;
+    --card: #fffdf8;
+    --line: #e0d3bf;
+    --clay: #8d3a32;
+    --ok: #1d6a42;
+    --gold: #a56b12;
+    --shadow: 0 12px 32px rgba(72, 48, 18, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Manrope, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 420px at 0% -10%, #f8f1e4 0%, transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; margin: 0; }
+  .wrap { width: min(920px, calc(100% - 28px)); margin: 0 auto; }
+  .top {
+    padding: 22px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .brand { letter-spacing: -0.03em; font-size: 32px; line-height: 1.05; }
+  .brand span { display: block; font-family: Manrope, sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 4px; }
+  .who { text-align: right; font-size: 13px; color: var(--muted); }
+  .role {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e5f3f1;
+    color: var(--teal-deep);
+    font-weight: 700;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    margin: 12px 0;
+  }
+  label.field { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 6px; }
+  input, select, textarea {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 140px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button.primary, button.ghost, button.danger, button.nav-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+  }
+  button.primary { background: var(--teal); color: white; border: 0; }
+  button.ghost { background: transparent; color: var(--teal-deep); border: 1px solid var(--line); }
+  button.danger { background: var(--clay); color: white; border: 0; }
+  button:disabled { opacity: 0.55; }
+  .hint { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
+  details.structure { margin-top: 8px; }
+  details.structure summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  #jsme-box {
+    width: 100%;
+    min-height: 280px;
+    border-radius: 12px;
+    border: 1px dashed var(--line);
+    background: #fff;
+    overflow: hidden;
+  }
+  .choice { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0; font-size: 15px; }
+  .choice label { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin: 10px 0;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { font-size: 26px; }
+  .meta, .stock { margin: 4px 0; }
+  .stock { font-weight: 700; color: var(--teal-deep); }
+  .syn { color: var(--muted); font-size: 14px; }
+  .bottle {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .bottle strong { display: block; }
+  .place, .quiet { color: var(--muted); font-size: 13px; }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f3e5c6;
+    color: var(--gold);
+  }
+  .badge.ok { background: #e5f4ec; color: var(--ok); }
+  .badge.off { background: #f6e4e2; color: var(--clay); }
+  .nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 248, 0.96);
+    border-top: 1px solid var(--line);
+    z-index: 20;
+  }
+  .nav-btn { flex: 1; background: transparent; border: 1px solid transparent; }
+  .nav-btn.active { background: var(--teal); color: white; }
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 36, 48, 0.46);
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet {
+    width: min(680px, 100%);
+    max-height: min(92vh, 920px);
+    overflow: auto;
+    background: var(--card);
+    border-radius: 22px 22px 0 0;
+    padding: 16px 16px 28px;
+  }
+  .take-row { border-top: 1px solid var(--line); padding: 10px 0; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    max-width: min(520px, calc(100% - 24px));
+    z-index: 50;
+    box-shadow: var(--shadow);
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .tabs button { flex: 0 0 auto; }
+  .error { color: var(--clay); font-weight: 700; }
+  .denied { padding: 28px 0 48px; }
+  .denied h1 { font-size: 36px; margin-bottom: 8px; }
+  :focus-visible { outline: 3px solid #e2b15a; outline-offset: 2px; }
+  @media (min-width: 800px) {
+    .modal { align-items: center; padding: 24px; }
+    .sheet { border-radius: 22px; }
+    .brand { font-size: 40px; }
+  }
+</style>

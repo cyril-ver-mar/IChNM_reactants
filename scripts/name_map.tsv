@@ -1,0 +1,475 @@
+num	corrected	english	name_confidence	resolve	note
+1	-	1,2-dichloroethane	high	y	
+2	1,3-диметил-3,4,5,6-тетрагидро-2-пиридинол	-	low	n	Опечатки «тертрагидро» и «придинол». Похоже и на растворитель DMPU (пиримидинон), поэтому структуру не ставил.
+3	-	4-methylpentan-2-one	high	y	
+4	-	butan-1-ol	medium	y	BuOH без изомерии; принят н-бутанол, в списке есть и другие бутанолы.
+5	-	carbon tetrachloride	high	y	
+6	-	N,N-diethylacetamide	high	y	
+7	-	-	high	n	PE 40-70 — петролейный эфир, смесь углеводородов.
+8	-	tetrahydrofuran	high	y	
+9	-	gamma-butyrolactone	high	y	
+10	-	acetone	high	y	
+11	-	acetonitrile	high	y	
+12	-	benzene	high	y	
+13	-	butan-1-ol	high	y	
+14	-	butyl acetate	high	y	
+15	-	hexane	high	y	
+16	-	1,2-dimethoxyethane	medium	y	«Глим?» обычно моноглим; знак вопроса оставлен в синониме.
+17	-	diheptyl ether	high	y	
+18	-	dipropyl ether	high	y	
+19	-	dichloromethane	high	y	
+20	-	diethyl ether	high	y	
+21	-	N,N-dimethylacetamide	medium	y	ДМАА в лаборатории чаще диметилацетамид, не акриламид.
+22	-	dimethyl sulfoxide	high	y	
+23	-	N,N-dimethylformamide	high	y	
+24	-	2-methylpropan-1-ol	high	y	
+25	-	propan-2-ol	high	y	
+26	-	-	high	n	Ксилол без изомера — обычно смесь.
+27	-	methanol	high	y	
+28	-	heptane	high	y	
+29	-	nitromethane	high	y	
+30	-	octane	high	y	
+31	п-Ксилол	p-xylene	high	y	Только регистр приставки.
+32	-	sulfolane	high	y	
+33	-	tetraethylene glycol dimethyl ether	high	y	
+34	-	toluene	high	y	
+35	-	2-methylpropan-2-ol	high	y	
+36	-	chloroform	high	y	
+37	-	cyclohexanone	high	y	
+38	-	ethyl acetate	high	y	
+39	-	2-ethoxyethanol	high	y	
+40	-	1,2-dibromoethane	high	y	
+41	1,3-дихлорпропанол-2	1,3-dichloropropan-2-ol	high	y	Убран лишний пробел у тире.
+42	-	1-bromobutane	high	y	
+43	-	1-bromonaphthalene	high	y	
+44	-	1-bromooctane	high	y	
+45	-	2-bromobutane	high	y	
+46	-	2-bromopropane	high	y	
+47	-	2-chloro-2-methylpropane	high	y	
+48	-	bis(2-chloroethyl) ether	medium	y	«2-хлорэтиловый эфир» без второго радикала принят как бис-эфир.
+49	-	3-bromoprop-1-ene	high	y	
+50	-	4,4'-dibromobiphenyl	high	y	
+51	4-бромбензоилхлорид	4-bromobenzoyl chloride	medium	y	«Бензохлорид» исправлен на бензоилхлорид.
+52	-	1-bromobutane	medium	y	BuBr принят как 1-бромбутан.
+53	-	1-chlorobutane	medium	y	BuCl принят как 1-хлорбутан.
+54	-	1-iodobutane	medium	y	BuI принят как 1-иодбутан.
+55	-	bromoethane	high	y	
+56	-	iodoethane	high	y	
+57	-	1-iodo-2-methylpropane	high	y	
+58	-	2-chloropropane	high	y	
+59	-	N-bromosuccinimide	high	y	
+60	-	N-chlorosuccinimide	high	y	
+61	-	1-iodopropane	medium	y	PrI принят как 1-иодпропан.
+62	Аллилиодид	3-iodoprop-1-ene	high	y	Слитное написание.
+63	Бензилхлорид	benzyl chloride	high	y	Слитное написание.
+64	-	-	low	n	Не указано положение брома в бром-2-нитротолуоле.
+65	-	bromobenzene	high	y	
+66	-	1-iodobutane	high	y	
+67	Бутилхлорид	1-chlorobutane	high	y	Пропущена буква «х»: бутиллорид.
+68	-	hexachloroethane	high	y	
+69	-	-	low	n	«Изокамфило β-хлорэтиловый эфир» не удалось однозначно сопоставить.
+70	-	iodomethane	high	y	
+71	м-Бромтолуол	1-bromo-3-methylbenzene	high	y	Только регистр приставки.
+72	-	diiodomethane	high	y	
+73	о-Дихлорбензол	1,2-dichlorobenzene	high	y	Только регистр приставки.
+74	-	(trifluoromethyl)benzene	high	y	
+75	-	-	low	n	У фторбензотрихлорида не указано положение заместителей.
+76	-	chloroacetonitrile	high	y	
+77	-	epichlorohydrin	high	y	
+78	-	ethyl 2-bromopropionate	high	y	
+79	-	butane-1,4-diol	high	y	
+80	-	1-naphthol	high	y	
+81	-	2,4-dinitrophenol	high	y	
+82	-	2-naphthol	high	y	
+83	-	4-fluorophenol	high	y	
+84	-	potassium tert-butoxide	high	y	
+85	-	prop-2-en-1-ol	high	y	
+86	-	hydroquinone	high	y	
+87	-	glycerol	high	y	
+88	-	diethylene glycol	high	y	
+89	-	menthol	medium	y	В названии нет D/L; взята структура ментола из PubChem.
+90	-	2-fluorophenol	high	y	
+91	-	octan-1-ol	medium	y	«Октанол» без номера принят как октанол-1.
+92	-	octan-3-ol	high	y	
+93	-	-	low	n	«Пара-ксиленон» неоднозначен, в исходной заметке так и сказано.
+94	-	picric acid	high	y	
+95	-	pyrogallol	high	y	«Пирогаллол А» — пирогаллол.
+96	-	catechol	high	y	
+97	-	resorcinol	high	y	
+98	-	thymol	high	y	
+99	-	phenol	high	y	
+100	Флороглюцинол	phloroglucinol	high	y	«Фтороглюцинол» — опечатка вместо флороглюцинола.
+101	-	cyclohexanol	high	y	
+102	-	ethylene glycol	high	y	
+103	-	2-methyl-3-(2-methylpropoxy)cyclohex-2-en-1-one	medium	y	
+104	-	-	low	n	«2-Нитрофенон» не задаёт одно соединение.
+105	-	acetaldehyde	high	y	
+106	-	acetophenone	high	y	
+107	-	benzaldehyde	high	y	
+108	-	-	low	n	«Бензо[ф]хинон» нестандартно, не сводил к нафтохинону.
+109	Бензоилтрифторацетон	4,4,4-trifluoro-1-phenylbutane-1,3-dione	high	y	
+110	-	benzoin	high	y	
+111	-	-	low	n	«Гексанон» без номера изомера.
+112	-	-	low	n	Гептанон-1 химически некорректен: неясно, альдегид или другой кетон.
+113	-	1-(2-aminophenyl)ethanone	medium	y	«о-Аминофенон» принят как 2-аминоацетофенон.
+114	-	-	low	n	«Оксил ацетофенона» неоднозначен.
+115	п-Бензохинон	1,4-benzoquinone	high	y	Только регистр приставки.
+116	-	4-(dimethylamino)benzaldehyde	high	y	
+117	-	propanal	high	y	
+118	Теноилтрифторацетон	thenoyltrifluoroacetone	high	y	«Теонил» и «трифторо» исправлены.
+119	-	-	low	n	«Тиофенон» неоднозначен.
+120	Циклогександион-1,2	cyclohexane-1,2-dione	high	y	Пропущена «к» в циклогександионе.
+121	-	cyclopentanone	high	y	
+122	-	-	low	n	«2-Аминофенил бензойная кислота» можно прочитать несколькими способами.
+123	-	3,4-dichlorothiophene-2-carboxylic acid	high	y	
+124	-	perylene-3,4,9,10-tetracarboxylic dianhydride	high	y	
+125	-	4-nitrobenzoic acid	high	y	
+126	-	trichloroacetic acid	high	y	
+127	-	acetic acid	high	y	
+128	-	D-tartaric acid	high	y	
+129	-	N-phenylanthranilic acid	high	y	
+130	-	nitrilotriacetic acid	high	y	
+131	Оксалат калия	potassium oxalate	high	y	«Аксолат» — опечатка.
+132	Антраниловая кислота	anthranilic acid	high	y	«Антрониловая».
+133	-	benzoic acid	high	y	
+134	-	butyl formate	high	y	
+135	-	tartaric acid	medium	y	Без D/L; структура винной кислоты из PubChem.
+136	-	gallic acid	high	y	
+137	-	octanehydrazide	high	y	
+138	-	hippuric acid	high	y	
+139	Диметилфталат	dimethyl phthalate	high	y	«Диметиофталат».
+140	-	-	low	n	Диэтиленгликольадипат может быть и мономером, и полиэфиром.
+141	-	diethyl oxalate	high	y	
+142	Диэтилфталат	diethyl phthalate	high	y	«Диэтилфтонат».
+143	Изоамилпропионат	isoamyl propionate	medium	y	«Изоамин» принято как пропущенная «л» в изоамиле.
+144	-	isonicotinic acid	high	y	
+145	-	hexanoic acid	high	y	
+146	м-Крезоксиуксусная кислота	2-(3-methylphenoxy)acetic acid	high	y	Только регистр приставки.
+147	-	ethyl 3-nitrocinnamate	high	y	
+148	-	diethyl malonate	high	y	
+149	Малоновая кислота	malonic acid	high	y	«Молоновая».
+150	-	-	low	n	У N-ацетиламинобензойной кислоты не указано положение в кольце.
+151	-	-	low	n	«Нитрит» кислоты неоднозначен (не менял на нитрил).
+152	-	-	low	n	«Ортомуравьиный эфир» не говорит, какой алкил.
+153	п-Бромбензойная кислота	4-bromobenzoic acid	high	y	Только регистр приставки.
+154	п-Нитрокоричная кислота	3-(4-nitrophenyl)prop-2-enoic acid	high	y	Только регистр приставки.
+155	-	picolinic acid	high	y	
+156	-	propionic acid	high	y	
+157	-	salicylic acid	high	y	
+158	-	sulfosalicylic acid	medium	y	Обычно 5-сульфосалициловая кислота.
+159	-	terephthalic acid	high	y	
+160	-	-	low	n	Тетраэтилортоформиат смешивает ортоформиат (три эфира) и ортокарбонат.
+161	-	urethane	high	y	
+162	Фенилуксусная кислота	phenylacetic acid	high	y	Пропущена «л».
+163	-	phthalic anhydride	high	y	
+164	-	cyanoacetic acid	high	y	
+165	-	cis-cinnamic acid	high	y	
+166	-	oxalic acid	high	y	
+167	-	ethyl hexanoate	high	y	
+168	-	ethyl 4-hydroxybenzoate	high	y	
+169	-	ethyl chloroformate	high	y	
+170	-	succinic acid	high	y	
+171	-	succinic anhydride	high	y	
+172	-	benzene-1,4-diamine	high	y	
+173	-	octan-1-amine	high	y	
+174	-	-	low	n	«2-Амино-2-метил-1-пропан» обрывается: неясно, амин или аминоспирт.
+175	-	2-amino-4-methylphenol	high	y	
+176	-	-	low	n	«2-Аминометил-1-пропан» обрывается.
+177	-	2-phenylquinoline	high	y	
+178	-	3-(diethylamino)phenol	high	y	
+179	-	-	low	n	Название соли фенилендиаммония составлено неясно.
+180	-	azobisisobutyronitrile	high	y	
+181	-	-	low	n	Формула Bu4NHBr не совпадает ни с одним обычным реактивом без догадки.
+182	-	cyanuric chloride	high	y	
+183	-	4-dimethylaminopyridine	high	y	
+184	-	O-ethylhydroxylamine hydrochloride	high	y	
+185	-	imidazole	high	y	
+186	-	trimethylamine hydrochloride	high	y	
+187	-	N,N'-dicyclohexylcarbodiimide	high	y	
+188	-	-	low	n	«n-Аминобензенгидрозид»: неясны положение и точное написание гидразида.
+189	-	N-methylmorpholine	high	y	
+190	-	N-methylurea	high	y	
+191	-	N,N,N',N'-tetramethylethylenediamine	high	y	
+192	-	-	low	n	«Амин бромид» не называет соединение.
+193	-	aniline	high	y	
+194	-	aniline hydrochloride	high	y	
+195	-	barbituric acid	high	y	
+196	Бензидина гидрохлорид	benzidine dihydrochloride	medium	y	«Гидроксохлорид»; в банках обычно дигидрохлорид.
+197	-	-	low	n	«Бензилимидазон» неоднозначен.
+198	-	benzonitrile	high	y	
+199	-	hexadecyltrimethylammonium bromide	high	y	
+200	-	diethanolamine	high	y	
+201	-	diethylamine	high	y	
+202	-	isopropylamine	high	y	
+203	-	potassium phthalimide	high	y	
+204	Малеиновый гидразид	maleic hydrazide	high	y	Слитное химическое имя.
+205	-	-	low	n	«Метил бензоксазон» не задаёт изомер.
+206	-	-	high	n	Метол — торговое имя, без отдельной проверки банки структуру не ставил.
+207	-	morpholine	high	y	
+208	1-Нафтиламин	naphthalen-1-amine	high	y	Порядок слов.
+209	-	nitrobenzene	high	y	
+210	-	pyridine hydrochloride	high	y	
+211	-	sulfanilic acid	high	y	
+212	Тиобарбитуровая кислота	2-thiobarbituric acid	high	y	Лишние буквы в «тиобарбитуратовая».
+213	-	triethylamine	high	y	
+214	-	quinoline	high	y	
+215	-	Boc-Ala-OH	high	y	
+216	-	Boc-Phe-OH	high	y	
+217	D-Галактозамин	D-galactosamine	medium	y	«Галоктозамин»; слово «кислый» может означать гидрохлорид, соль не ставил.
+218	-	D-glucose	high	y	
+219	-	D-ribose	high	y	
+220	-	L-rhamnose	high	y	
+221	Арабиноза	arabinose	high	y	«Аробиноза». Конфигурация D/L в названии не указана.
+222	-	guanosine	high	y	
+223	-	-	high	n	Крахмал — полимер, одной структуры нет.
+224	-	lactose	high	y	
+225	-	lysine	medium	y	Без L/D.
+226	-	maltose	high	y	
+227	-	mannitol	high	y	
+228	-	sucrose	high	y	
+229	-	talose	medium	y	Без D/L.
+230	Трегалоза	trehalose	high	y	«Трегоноза».
+231	-	-	low	n	«Треопин» не разобран (треонин, тропин или иное).
+232	-	tryptophan	medium	y	Без L/D.
+233	Хлоралоза	alpha-chloralose	medium	y	«Хлоролоза» похоже на хлоралозу; изомер принят как альфа.
+234	4,4'-Дигидроксидифенилсульфон	bisphenol S	medium	y	«4,4-Диоксидфенилсульфон» прочитан как бисфенол S, не как сульфон без гидроксилов.
+235	-	hexamethylphosphoramide	high	y	
+236	-	dimethyl sulfide	high	y	
+237	-	methanesulfonyl chloride	high	y	
+238	-	methanesulfonic acid	high	y	
+239	-	p-toluenesulfonic acid	medium	y	n-TsOH принят как обычная пара-толуолсульфокислота.
+240	-	N-acetylthiourea	high	y	
+241	-	triphenylphosphine	high	y	
+242	-	tosyl chloride	high	y	
+243	-	p-toluenesulfonamide	high	y	
+244	-	pentane-1-thiol	medium	y	Амилмеркаптан принят как пентан-1-тиол.
+245	-	-	low	n	«Диаминсульфон» слишком коротко для дапсона или другого изомера.
+246	-	-	low	n	«Дитиоанилин» неоднозначен.
+247	Дихлорметилвинилсилан	dichloro(methyl)(vinyl)silane	high	y	
+248	-	diethyl sulfate	high	y	
+249	-	methyl thiocyanate	high	y	
+250	-	sodium cacodylate	high	y	
+251	-	ethanesulfonic acid	high	y	
+252	-	-	low	n	«Тазилнитрозамид» похож на тозилнитрозамид или Diazald, но не дословно.
+253	-	-	low	n	«Тиомантин» не найден как однозначное имя.
+254	-	thiourea	high	y	
+255	-	thiosemicarbazide	high	y	
+256	-	triisopropyl borate	high	y	
+257	-	trimethyl borate	high	y	
+258	Триоктилфосфиноксид	trioctylphosphine oxide	high	y	Пропущена «л».
+259	-	triethyl phosphite	high	y	
+260	Хлорсульфонилизоцианат	chlorosulfonyl isocyanate	high	y	«Хлорсульфанил».
+261	-	benzo[b]fluorene	medium	y	«2,3-Бензофлуорен» сопоставлен с бензо[b]флуореном.
+262	-	tetracosane	high	y	
+263	-	diphenyl ether	high	y	
+264	-	sec-butylbenzene	high	y	
+265	-	diphenyl ether	high	y	
+266	-	naphthalene	high	y	
+267	-	norbornene	high	y	
+268	-	thioxanthene	high	y	
+269	Феноксатиин	phenoxathiine	medium	y	«Феноксотиин».
+270	-	hydrochloric acid	high	y	
+271	-	hydrofluoric acid	high	y	
+272	-	potassium hydroxide	high	y	
+273	-	nitric acid	high	y	
+274	-	-	high	n	Водный аммиак — раствор, не одно чистое вещество в SMILES.
+275	-	boric acid	high	y	
+276	-	hydrazine hydrate	high	y	
+277	-	calcium hydroxide	high	y	
+278	-	lithium hydroxide	high	y	
+279	-	periodic acid	high	y	Иодная кислота — periodic acid, не иодноватая.
+280	-	-	high	n	Олеум — раствор SO3 в серной кислоте.
+281	-	selenic acid	high	y	
+282	-	sulfuric acid	high	y	
+283	-	phosphoric acid	high	y	
+284	-	phosphotungstic acid	high	y	
+285	-	chlorosulfonic acid	high	y	
+286	-	ammonium sulfate	high	y	
+287	-	silver nitrate	high	y	
+288	-	aluminium sulfate	high	y	
+289	-	barium nitrate	high	y	
+290	-	barium chloride	high	y	
+291	-	barium sulfate	high	y	
+292	-	calcium chloride	high	y	
+293	-	calcium sulfate	high	y	
+294	-	cadmium nitrate	high	y	
+295	-	cadmium chloride	high	y	
+296	-	cobalt(II) acetate	high	y	
+297	-	cobalt(II) sulfate heptahydrate	high	y	
+298	-	copper(II) bromide	high	y	
+299	-	-	low	n	Комплекс CuCl2 с полутора молекулами ДМФА, готовой структуры нет.
+300	-	copper(II) sulfate	high	y	
+301	-	iron(III) chloride	high	y	
+302	-	iron(II) sulfate	high	y	
+303	-	iron(II) sulfate heptahydrate	high	y	
+304	-	potassium carbonate	high	y	
+305	-	potassium dichromate	high	y	
+306	-	potassium ferricyanide	high	y	
+307	-	potassium bromide	high	y	
+308	-	potassium bromate	high	y	
+309	K2CrO4	potassium chromate	medium	y	KCrO4 — несуществующая формула, вероятнее хромат калия.
+310	-	potassium dihydrogen phosphate	high	y	
+311	-	potassium iodide	high	y	
+312	-	potassium nitrate	high	y	
+313	-	potassium acetate	high	y	
+314	-	potassium thiocyanate	high	y	
+315	-	lithium carbonate	high	y	
+316	-	lithium deuteride	medium	y	
+317	-	magnesium fluoride	high	y	
+318	-	magnesium sulfate	high	y	
+319	-	hydrazine sulfate	high	y	
+320	-	sodium dichromate	high	y	
+321	-	sodium sulfide nonahydrate	high	y	
+322	-	sodium thiosulfate	high	y	
+323	-	sodium silicate	medium	y	Состав силиката натрия переменный; взята обычная запись PubChem.
+324	-	sodium sulfate	high	y	
+325	-	sodium bromide	high	y	
+326	-	sodium perchlorate	high	y	
+327	-	sodium fluoride	high	y	
+328	-	sodium dihydrogen phosphate	high	y	
+329	-	sodium iodide	high	y	
+330	-	sodium azide	high	y	
+331	-	sodium nitrite	high	y	
+332	-	ammonium chloride	high	y	
+333	-	nickel(II) perchlorate	high	y	
+334	-	nickel(II) sulfate heptahydrate	high	y	
+335	-	lead(II) acetate	high	y	
+336	-	phosphorus tribromide	high	y	
+337	-	pyridinium chlorochromate	high	y	
+338	-	phosphorus pentachloride	high	y	
+339	-	tin(II) chloride	high	y	
+340	-	titanium tetrachloride	high	y	
+341	-	zinc acetate	high	y	
+342	-	zinc chloride	high	y	
+343	-	zirconyl chloride	high	y	
+344	-	ammonium acetate	high	y	
+345	-	sodium acetate	high	y	
+346	-	ammonium metavanadate	high	y	
+347	-	lithium hydride	high	y	
+348	-	sodium bicarbonate	high	y	
+349	-	sodium dithionite	high	y	
+350	-	ammonium dichromate	high	y	
+351	-	sodium iodate	high	y	
+352	-	-	low	n	«Кобальт виннокислый»: не указаны степень окисления и форма тартрата.
+353	Метабисульфит натрия	sodium metabisulfite	high	y	«Метадисульфит».
+354	-	sodium tartrate	medium	y	Без указания рацемата или оптического изомера.
+355	-	sodium thiosulfate	high	y	Старое имя серноватистокислого натрия.
+356	-	sodium nitroprusside	high	y	
+357	Нитрат висмута(III)	bismuth(III) nitrate	high	y	
+358	-	sodium oxalate	high	y	
+359	-	ammonium persulfate	high	y	
+360	-	-	low	n	«Сульфат железа» не указывает Fe(II) или Fe(III); оба уже есть отдельно формулами.
+361	-	sulfuryl chloride	high	y	
+362	-	potassium tartrate	medium	y	
+363	Хлорокись фосфора	phosphoryl chloride	high	y	«Фосфорхлорокись».
+364	-	potassium chlorate	high	y	
+365	-	sodium chlorite	high	y	
+366	-	chromium potassium sulfate dodecahydrate	high	y	
+367	-	-	low	n	У сульфата церия не указана степень окисления.
+368	-	-	low	n	У нитрата циркония не указан точный состав.
+369	-	sodium citrate	medium	y	Число катионов натрия в названии не указано.
+370	-	aluminium oxide	high	y	
+371	-	arsenic trioxide	high	y	
+372	-	boron trioxide	high	y	
+373	-	calcium oxide	high	y	
+374	-	chromium(III) oxide	high	y	
+375	-	chromium trioxide	high	y	
+376	-	copper(II) oxide	high	y	
+377	-	erbium(III) hydroxide	high	y	
+378	-	iron(III) oxide	high	y	
+379	-	magnesium oxide	high	y	
+380	-	phosphorus pentoxide	high	y	
+381	-	lead(IV) oxide	high	y	
+382	-	silicon dioxide	high	y	
+383	Пероксид бензоила	benzoyl peroxide	high	y	Порядок слов.
+384	Оксид вольфрама(VI)	tungsten trioxide	medium	y	Без степени окисления принят как WO3.
+385	Оксид гадолиния	gadolinium oxide	high	y	«Окись» заменена на оксид.
+386	Оксид гольмия	holmium oxide	high	y	
+387	Оксид диспрозия	dysprosium oxide	high	y	
+388	Оксид лантана	lanthanum oxide	high	y	
+389	Оксид тербия	terbium oxide	high	y	
+390	Оксид тория	thorium oxide	high	y	
+391	Оксид тулия	thulium oxide	high	y	
+392	Оксид эрбия	erbium oxide	high	y	
+393	Пероксид водорода	hydrogen peroxide	high	y	
+394	Оксид ртути(II)	mercury(II) oxide	high	y	Красная форма — тот же HgO.
+395	-	aluminum	high	y	
+396	-	calcium	high	y	
+397	-	iron	high	y	
+398	-	potassium	high	y	
+399	-	lithium	high	y	
+400	-	sulfur	high	y	
+401	-	iodine	high	y	
+402	-	magnesium	high	y	
+403	-	magnesium	high	y	Та же стружка магния.
+404	-	copper	high	y	
+405	-	-	high	n	Сплав никель–алюминий, не одно вещество.
+406	Сплав Розе	-	high	n	Сплав, смесь металлов. Только регистр.
+407	-	zinc	high	y	
+408	-	-	high	n	Чугун — сплав.
+409	9-Фенил-2,3,7-тригидрокси-6-флуорон	9-phenyl-2,3,7-trihydroxy-6-fluorone	medium	y	В «тригидро» не хватает «кси»: это фенилфлуорон.
+410	-	-	low	n	Формула C24H28N3 не соответствует нейтральной молекуле.
+411	-	-	high	n	Орсеин — смесь красителей.
+412	-	-	high	n	Бериллон — торговое имя индикатора.
+413	-	bromothymol blue	high	y	
+414	-	bromophenol blue	high	y	
+415	-	dithizone	high	y	
+416	-	cresol red	high	y	
+417	-	-	low	n	«Метиленовый красный» не равен ни метиловому красному, ни метиленовому синему.
+418	-	methyl red	high	y	
+419	-	methyl orange	high	y	
+420	-	neutral red	high	y	
+421	-	ninhydrin	high	y	
+422	-	-	high	n	Прочный синий B — торговая марка соли диазония.
+423	-	-	high	n	Набор стандарт-титров, не одно вещество.
+424	-	Sudan Black B	high	y	
+425	Фенилфлуорон	9-phenyl-2,3,7-trihydroxy-6-fluorone	high	y	
+426	-	fluorescein	high	y	
+427	-	-	low	n	«Фуксеин аловый» не разобран до одного красителя.
+428	-	basic fuchsin	high	y	
+429	-	-	high	n	Хромовый тёмно-синий — торговое имя индикатора.
+430	-	erythrosin B	high	y	
+431	-	aluminium oxide	high	y	Нейтральная окись алюминия для хроматографии — тот же Al2O3.
+432	Epon 812	-	high	n	Опечатка Epone. Торговая смола, смесь.
+433	-	-	high	n	PEG-10000 — полимер с распределением масс.
+434	-	-	high	n	PEG-6000 — полимер.
+435	PEG-диакрилат	-	high	n	Опечатка diacrilate. Полимер, не одна молекула.
+436	Полиамид	-	medium	n	«Поламид» принят как полиамид. Полимер.
+437	-	-	high	n	Метиловый эфир ПЭГ — полимер.
+438	Силикагель	-	high	n	«Силикогель». Материал, не одна молекула. SiO2 есть отдельной строкой.
+439	Силиконовое масло	-	high	n	«Силконовое». Смесь полимера.
+440	-	-	high	n	Уголь БАУ-А — материал.
+441	-	-	high	n	Целлюлоза — полимер.
+442	-	-	high	n	Цеолит — материал переменного состава.
+443	-	-	low	n	Шифр «9x7», вещество не названо.
+444	-	-	low	n	Название «???».
+445	-	-	low	n	Формула C5H15I химически не сходится.
+446	-	-	low	n	«dislyne» не разобрано.
+447	-	-	low	n	Торговое имя Seristar CX SX383.
+448	-	-	low	n	Шифры SV9, UKV2, LiGV.
+449	-	-	low	n	«Адгезивная вода» не разобрана.
+450	-	-	low	n	«Арселон в олеуме» — смесь неизвестного состава.
+451	-	-	high	n	Смесь ацетонитрила и аммиака.
+452	-	-	low	n	Обрывок «Вторбути».
+453	-	-	low	n	«Газ в баночках» без формулы.
+454	-	-	low	n	Обрывок «Диизопро».
+455	-	-	low	n	«Динон» не разобран.
+456	-	-	low	n	Сокращение ДЭФА неоднозначно.
+457	-	-	low	n	Коробка с ампулами без подписи.
+458	-	-	low	n	«Мофролин» похож на морфолин, но это не то же написание; морфолин уже есть отдельно.
+459	-	-	low	n	«Реактив Голубева» без расшифровки состава.
+460	-	-	low	n	Фенилон-Cu — материал или комплекс, не одна структура.
+461	-	-	low	n	«Фенон» неоднозначен.
+462	Антрон	anthrone	medium	y	«Янтрон» похож на антрон.
+463	-	-	high	n	Посуда.
+464	Водоструйные насосы + пробки	-	high	n	Двойная «ы». Оборудование.
+465	Воронки Бюхнера	-	high	n	Посуда.
+466	-	-	high	n	Посуда.
+467	-	-	high	n	Посуда.
+468	Колбы Бунзена	-	high	n	Посуда, регистр.
+469	Колбы Бунзена 5000	-	high	n	Посуда, регистр.
+470	-	-	high	n	Посуда.
+471	-	-	high	n	Тара, не реактив.
+472	-	-	high	n	Оборудование.
+473	-	-	high	n	Оборудование.
+474	-	-	high	n	Посуда или оборудование, не реактив.
