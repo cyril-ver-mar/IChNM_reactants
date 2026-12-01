@@ -1,6 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isJwt, isNewSupabaseKey, restAuthHeaders, sanitizeSupabaseHeaders } from '../lib/supabase-keys.js';
+import { isJwt, isNewSupabaseKey, MISSING_PUBLIC_CONFIG, publicSupabaseConfig, restAuthHeaders, sanitizeSupabaseHeaders } from '../lib/supabase-keys.js';
+
+test('missing public config names the variables and asks for a rebuild', () => {
+  const previousUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const previousKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+  delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  try {
+    const missing = publicSupabaseConfig();
+    assert.equal(missing.ok, false);
+    assert.equal(missing.message, MISSING_PUBLIC_CONFIG);
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'example.supabase.co';
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'sb_publishable_example';
+    assert.equal(publicSupabaseConfig().ok, false);
+    process.env.NEXT_PUBLIC_SUPABASE_URL = ' https://example.supabase.co ';
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = ' sb_publishable_example ';
+    const ok = publicSupabaseConfig();
+    assert.equal(ok.ok, true);
+    assert.equal(ok.url, 'https://example.supabase.co');
+  } finally {
+    if (previousUrl === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = previousUrl;
+    if (previousKey === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    else process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = previousKey;
+  }
+});
 
 test('new publishable and secret keys are not sent as Bearer', () => {
   const publishable = restAuthHeaders('sb_publishable_example');

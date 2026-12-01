@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formulasEqual } from '../lib/inventory.js';
 import { describeKeepalive, sourceLabel } from '../lib/keepalive.js';
-import { browserSupabase, demoMode } from '../lib/supabase-browser.js';
+import { browserSupabase, browserSupabaseError, demoMode } from '../lib/supabase-browser.js';
+import { MISSING_PUBLIC_CONFIG, publicSupabaseConfig } from '../lib/supabase-keys.js';
 
 const UNITS = [['mg', 'мг'], ['g', 'г'], ['kg', 'кг'], ['mL', 'мл'], ['L', 'л']];
 
@@ -83,6 +84,20 @@ function matches(reagent, query, missing) {
   return Boolean(reagent.formula) && formulasEqual(reagent.formula, query.trim());
 }
 
+function authProblemFromUrl() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const hash = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+    const query = new URLSearchParams(window.location.search);
+    const description = hash.get('error_description') || query.get('error_description') || '';
+    const code = hash.get('error') || query.get('error') || '';
+    if (!description && !code) return '';
+    return decodeURIComponent(String(description || code).replace(/\+/g, ' '));
+  } catch (error) {
+    return error.message || String(error);
+  }
+}
+
 function sortReagents(list, sort) {
   const dir = sort.dir === 'desc' ? -1 : 1;
   const key = sort.key;
@@ -127,26 +142,31 @@ export default function App() {
   }
 
   async function loadCatalog(accessToken) {
-    const data = await callApi(accessToken || token, '/api/inventory');
-    if (data.status === 403) {
-      setPhase('denied');
-      setMe({ email: data.email || loginEmail });
-      return;
-    }
-    if (!data.ok) {
+    try {
+      const data = await callApi(accessToken || token, '/api/inventory');
+      if (data.status === 403) {
+        setPhase('denied');
+        setMe({ email: data.email || loginEmail });
+        return;
+      }
+      if (!data.ok) {
+        setPhase('error');
+        setLoginNote(data.error || 'Не удалось открыть каталог');
+        return;
+      }
+      setMe(data.me);
+      setReagents(data.reagents || []);
+      setCanAdd(!!data.canAdd);
+      setAddReagents(data.addReagents || 'admin');
+      setKeepalive(data.keepalive || null);
+      setPhase('ready');
+      if (!loggedVisit.current) {
+        loggedVisit.current = true;
+        callApi(accessToken || token, '/api/inventory', { action: 'logAccess' }).catch(() => {});
+      }
+    } catch (error) {
+      setLoginNote(error?.message || String(error));
       setPhase('error');
-      setLoginNote(data.error || 'Не удалось открыть каталог');
-      return;
-    }
-    setMe(data.me);
-    setReagents(data.reagents || []);
-    setCanAdd(!!data.canAdd);
-    setAddReagents(data.addReagents || 'admin');
-    setKeepalive(data.keepalive || null);
-    setPhase('ready');
-    if (!loggedVisit.current) {
-      loggedVisit.current = true;
-      callApi(accessToken || token, '/api/inventory', { action: 'logAccess' }).catch(() => {});
     }
   }
 
@@ -156,27 +176,57 @@ export default function App() {
       loadCatalog('').then(() => { if (ignore) return; });
       return () => { ignore = true; };
     }
-    const supabase = browserSupabase();
-    if (!supabase) {
+    let supabase;
+    try {
+      const urlProblem = authProblemFromUrl();
+      if (urlProblem) setLoginNote(urlProblem);
+      supabase = browserSupabase();
+    } catch (error) {
+      setLoginNote(error?.message || String(error));
       setPhase('setup');
-      return undefined;
+      return () => { ignore = true; };
+    }
+    if (!supabase) {
+      setLoginNote(browserSupabaseError()?.message || publicSupabaseConfig().message || MISSING_PUBLIC_CONFIG);
+      setPhase('setup');
+      return () => { ignore = true; };
     }
     let unsubscribe = () => {};
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then((result) => {
       if (ignore) return;
-      if (!data.session) {
+      if (result?.error) {
+        setLoginNote(result.error.message || 'Не удалось прочитать сессию');
         setPhase('login');
         return;
       }
-      setToken(data.session.access_token);
-      loadCatalog(data.session.access_token);
-    });
-    const sub = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) return;
+      const session = result?.data?.session;
+      if (!session) {
+        setPhase('login');
+        return;
+      }
       setToken(session.access_token);
       loadCatalog(session.access_token);
+    }).catch((error) => {
+      if (ignore) return;
+      setLoginNote(error?.message || String(error));
+      setPhase('login');
     });
-    unsubscribe = () => sub.data.subscription.unsubscribe();
+    try {
+      const sub = supabase.auth.onAuthStateChange((_event, session) => {
+        try {
+          if (!session) return;
+          setToken(session.access_token);
+          loadCatalog(session.access_token);
+        } catch (error) {
+          setLoginNote(error?.message || String(error));
+          setPhase('login');
+        }
+      });
+      unsubscribe = () => sub?.data?.subscription?.unsubscribe?.();
+    } catch (error) {
+      setLoginNote(error?.message || String(error));
+      setPhase('login');
+    }
     return () => { ignore = true; unsubscribe(); };
     // loadCatalog closes over token; the first call passes the token explicitly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -261,7 +311,8 @@ export default function App() {
       <main className="app"><section className="panel login">
         <p className="kicker">Нужна настройка</p>
         <h1>Сайт ещё не подключён к Supabase</h1>
-        <p>В Netlify должны быть переменные NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY и SUPABASE_SERVICE_ROLE_KEY. Как их взять, написано в README.</p>
+        <p>{loginNote || MISSING_PUBLIC_CONFIG}</p>
+        <p className="hint">Переменные читаются во время сборки. После того как впишете их в Netlify, откройте Deploys и нажмите «Trigger deploy» → «Clear cache and deploy site».</p>
       </section></main>
     );
   }
