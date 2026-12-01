@@ -9,7 +9,8 @@ import { loadDatabase, saveDatabase, serviceClient, stampDatabase } from '../../
 import { xlsxToCsv } from '../../../lib/spreadsheet.js';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+// Бесплатный Netlify обрывает функцию примерно через 10 секунд. Дольше не просим.
+export const maxDuration = 10;
 
 async function writeLog(actor, body) {
   if (isDemo()) {

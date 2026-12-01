@@ -30,10 +30,17 @@ jobs:
             source=manual
           fi
           body=$(mktemp)
+          # Новый ключ sb_publishable_ не JWT: только заголовок apikey.
+          # Старый anon-ключ — JWT, его PostgREST ждёт ещё и в Authorization.
+          auth_header=()
+          case "${SUPABASE_ANON_KEY}" in
+            sb_publishable_*|sb_secret_*) ;;
+            *.*.*) auth_header=(-H "Authorization: Bearer ${SUPABASE_ANON_KEY}") ;;
+          esac
           code=$(curl -sS -o "${body}" -w "%{http_code}" --max-time 30 \
             -X POST \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            "${auth_header[@]}" \
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
             "${SUPABASE_URL%/}/rest/v1/rpc/record_keepalive" \

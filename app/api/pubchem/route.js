@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { actorFromRequest } from '../../../lib/server/auth.js';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 30;
+export const maxDuration = 10;
 
 async function pubchemJson(url) {
   const response = await fetch(url, {
