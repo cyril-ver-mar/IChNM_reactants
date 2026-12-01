@@ -260,3 +260,25 @@ revoke insert, update, delete on public.movements from anon, authenticated;
 revoke insert, update, delete on public.access_log from anon, authenticated;
 revoke insert, update, delete on public.search_log from anon, authenticated;
 revoke insert, update, delete on public.structure_edits from anon, authenticated;
+
+-- Новые проекты Supabase не выдают service_role права на таблицы сами.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+
+revoke all on function public.current_email() from public;
+revoke all on function public.current_profile() from public;
+revoke all on function public.is_member() from public;
+revoke all on function public.is_admin() from public;
+revoke all on function public.can_edit_catalog() from public;
+
+grant execute on function public.current_email() to authenticated, service_role;
+grant execute on function public.current_profile() to authenticated, service_role;
+grant execute on function public.is_member() to authenticated, service_role;
+grant execute on function public.is_admin() to authenticated, service_role;
+grant execute on function public.can_edit_catalog() to authenticated, service_role;
+
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+alter default privileges in schema public grant execute on functions to service_role;

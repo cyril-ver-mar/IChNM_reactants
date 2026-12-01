@@ -45,3 +45,6 @@ $$;
 
 revoke all on function public.record_keepalive(text) from public;
 grant execute on function public.record_keepalive(text) to anon, service_role;
+
+grant all on table public.keepalive_log to service_role;
+grant all on all sequences in schema public to service_role;
