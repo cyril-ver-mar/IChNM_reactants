@@ -261,7 +261,7 @@ export default function App() {
       <main className="app"><section className="panel login">
         <p className="kicker">Нужна настройка</p>
         <h1>Сайт ещё не подключён к Supabase</h1>
-        <p>В Vercel должны быть переменные NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY и SUPABASE_SERVICE_ROLE_KEY. Как их взять, написано в README.</p>
+        <p>В Netlify должны быть переменные NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY и SUPABASE_SERVICE_ROLE_KEY. Как их взять, написано в README.</p>
       </section></main>
     );
   }

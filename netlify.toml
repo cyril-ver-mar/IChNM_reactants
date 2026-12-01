@@ -1,0 +1,17 @@
+# Сайт на Netlify. Бесплатный план обрывает серверную функцию примерно через 10 секунд
+# и принимает пакет функции до 50 МБ в сжатом виде. RDKit.wasm около 7 МБ.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Плагин Next.js читает included_files именно у functions."*".
+[functions."*"]
+  included_files = ["node_modules/@rdkit/rdkit/dist/RDKit_minimal.wasm"]
