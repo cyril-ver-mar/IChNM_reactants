@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { explainDbError } from '../lib/db-error.js';
 import { formulasEqual } from '../lib/inventory.js';
 import { describeKeepalive, sourceLabel } from '../lib/keepalive.js';
 import { browserSupabase, browserSupabaseError, demoMode } from '../lib/supabase-browser.js';
@@ -151,7 +152,7 @@ export default function App() {
       }
       if (!data.ok) {
         setPhase('error');
-        setLoginNote(data.error || 'Не удалось открыть каталог');
+        setLoginNote(explainDbError(data.error) || 'Не удалось открыть каталог');
         return;
       }
       setMe(data.me);
@@ -165,7 +166,7 @@ export default function App() {
         callApi(accessToken || token, '/api/inventory', { action: 'logAccess' }).catch(() => {});
       }
     } catch (error) {
-      setLoginNote(error?.message || String(error));
+      setLoginNote(explainDbError(error));
       setPhase('error');
     }
   }
@@ -182,7 +183,7 @@ export default function App() {
       if (urlProblem) setLoginNote(urlProblem);
       supabase = browserSupabase();
     } catch (error) {
-      setLoginNote(error?.message || String(error));
+      setLoginNote(explainDbError(error));
       setPhase('setup');
       return () => { ignore = true; };
     }
@@ -208,7 +209,7 @@ export default function App() {
       loadCatalog(session.access_token);
     }).catch((error) => {
       if (ignore) return;
-      setLoginNote(error?.message || String(error));
+      setLoginNote(explainDbError(error));
       setPhase('login');
     });
     try {
@@ -218,13 +219,13 @@ export default function App() {
           setToken(session.access_token);
           loadCatalog(session.access_token);
         } catch (error) {
-          setLoginNote(error?.message || String(error));
+          setLoginNote(explainDbError(error));
           setPhase('login');
         }
       });
       unsubscribe = () => sub?.data?.subscription?.unsubscribe?.();
     } catch (error) {
-      setLoginNote(error?.message || String(error));
+      setLoginNote(explainDbError(error));
       setPhase('login');
     }
     return () => { ignore = true; unsubscribe(); };

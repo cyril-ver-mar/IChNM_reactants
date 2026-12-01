@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import zlib from 'node:zlib';
 import * as Domain from '../../../lib/domain.js';
 import { exportBackup } from '../../../lib/backup.js';
+import { explainDbError } from '../../../lib/db-error.js';
 import { actorFromRequest } from '../../../lib/server/auth.js';
 import { ensureChemistry } from '../../../lib/server/chem.js';
 import { isDemo, demoDatabase } from '../../../lib/server/memory.js';
@@ -25,7 +26,7 @@ async function writeLog(actor, body) {
   const client = serviceClient();
   if (body.action === 'logAccess') {
     const { error } = await client.from('access_log').insert({ user_email: actor.email, event: 'visit', detail: 'вход' });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(explainDbError(error));
     return;
   }
   const { error } = await client.from('search_log').insert({
@@ -36,7 +37,7 @@ async function writeLog(actor, body) {
     mode: '',
     result_count: Number.isFinite(body.total) ? body.total : null
   });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(explainDbError(error));
 }
 
 async function recordDenial(email) {
@@ -108,7 +109,7 @@ async function readKeepalive(client, demo) {
   if (error) {
     const missing = error.code === 'PGRST205' || /keepalive_log/.test(error.message || '');
     if (missing) return { demo: false, missing: true, lastOkAt: null, recent: [] };
-    return { demo: false, missing: false, error: error.message, lastOkAt: null, recent: [] };
+    return { demo: false, missing: false, error: explainDbError(error), lastOkAt: null, recent: [] };
   }
   const recent = (data || []).map((row) => ({
     id: row.id,
@@ -150,7 +151,7 @@ export async function GET(request) {
     }
     return NextResponse.json(catalogPayload(db, actor, keepalive));
   } catch (error) {
-    return NextResponse.json({ ok: false, error: error.message || 'Не удалось прочитать базу' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: explainDbError(error) || 'Не удалось прочитать базу' }, { status: 500 });
   }
 }
 
@@ -201,6 +202,6 @@ export async function POST(request) {
     await persist(client, before, db);
     return NextResponse.json(lean(result), { status: result && result.ok === false ? 400 : 200 });
   } catch (error) {
-    return NextResponse.json({ ok: false, error: error.message || 'Операция не выполнена' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: explainDbError(error) || 'Операция не выполнена' }, { status: 500 });
   }
 }
